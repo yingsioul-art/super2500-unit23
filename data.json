@@ -1,0 +1,351 @@
+{
+  "unit": 23,
+  "topic_zh": "地理、天氣、自然界",
+  "topic_en": "Geography, Weather & Nature",
+  "book": "國中英語超強字彙 Super 2500",
+  "track": {"basic": "曲目 046", "advanced": "曲目 047"},
+  "basic": [
+    {"no": 1, "word": "air", "kk": "[ɛr]", "senses": [
+      {"pos": "n.", "zh": "空氣；大氣", "en": "Without air, people can't survive.", "zh_tr": "沒有空氣，人類無法存活。"}
+    ]},
+    {"no": 2, "word": "bank", "kk": "[bæŋk]", "senses": [
+      {"pos": "n.", "zh": "堤；岸", "en": "I used to play with my neighbors on the river bank when I was little.", "zh_tr": "當我還是孩子的時候，我常和我的鄰居在河堤上玩。"},
+      {"pos": "n.", "zh": "銀行", "en": "I usually save money in the bank.", "zh_tr": "我常在這家銀行存錢。"}
+    ]},
+    {"no": 3, "word": "beach", "kk": "[bitʃ]", "senses": [
+      {"pos": "n.", "zh": "海灘；海濱", "en": "We spent our holiday on the beach.", "zh_tr": "我們把假期都花在海灘上。"}
+    ]},
+    {"no": 4, "word": "blow", "kk": "[blo]", "forms": "blew－blown", "senses": [
+      {"pos": "v.", "zh": "吹", "en": "Why don't you blow the whistle to get the students' attention?", "zh_tr": "為何不吹口哨來吸引學生的注意？"},
+      {"pos": "v.", "zh": "隨風飄", "en": "Our national flag is blowing in the wind.", "zh_tr": "我們的國旗在風中飄揚。"}
+    ]},
+    {"no": 5, "word": "clear", "kk": "[klɪr]", "senses": [
+      {"pos": "adj.", "zh": "晴朗的", "en": "The sky is really clear, and we may see many stars later.", "zh_tr": "天空非常晴朗，也許待會兒我們可以見到很多的星星。"},
+      {"pos": "adj.", "zh": "清楚的", "en": "I am not quite clear about this problem.", "zh_tr": "我對這問題還不是很清楚。"}
+    ]},
+    {"no": 6, "word": "cloudy", "kk": "[ˋklaʊdɪ]", "senses": [
+      {"pos": "adj.", "zh": "多雲的", "en": "According to the weather forecast, it will be cloudy in the coming week.", "zh_tr": "根據氣象預報，未來一週將是多雲的天氣。"}
+    ]},
+    {"no": 7, "word": "cold", "kk": "[kold]", "senses": [
+      {"pos": "adj.", "zh": "寒冷的", "en": "On our way to Mount Ali, it was bitterly cold.", "zh_tr": "在我們去阿里山的路上，天氣非常冷。"},
+      {"pos": "adj.", "zh": "冷漠的", "en": "The owner is very cold to her customers.", "zh_tr": "這個老闆對她的顧客很冷淡。"}
+    ]},
+    {"no": 8, "word": "cool", "kk": "[kul]", "senses": [
+      {"pos": "adj.", "zh": "涼爽的", "en": "The hall is nice and cool.", "zh_tr": "大廳既漂亮又涼爽。"}
+    ]},
+    {"no": 9, "word": "dry", "kk": "[draɪ]", "senses": [
+      {"pos": "adj.", "zh": "乾（燥）的", "en": "The weather here in winter is very dry.", "zh_tr": "這裡冬天的天氣很乾燥。"}
+    ]},
+    {"no": 10, "word": "earth", "kk": "[ɝθ]", "senses": [
+      {"pos": "n.", "zh": "地球（需大寫）；泥土", "en": "The Earth revolves around the sun.", "zh_tr": "地球繞著太陽轉。"}
+    ]},
+    {"no": 11, "word": "flower", "kk": "[ˋflaʊɚ]", "senses": [
+      {"pos": "n.", "zh": "花", "en": "What's your favorite kind of flower — roses, sunflowers, or something else?", "zh_tr": "你最愛哪一種花，玫瑰、向日葵或是其他的花？"}
+    ]},
+    {"no": 12, "word": "grass", "kk": "[græs]", "senses": [
+      {"pos": "n.", "zh": "草（地）；牧地", "en": "The students are sitting on the grass.", "zh_tr": "學生們正坐在草地上。"}
+    ]},
+    {"no": 13, "word": "hill", "kk": "[hɪl]", "senses": [
+      {"pos": "n.", "zh": "小山；丘陵", "en": "Our village stands on a hill.", "zh_tr": "我們的村莊座落在小山上。"}
+    ]},
+    {"no": 14, "word": "hot", "kk": "[hɑt]", "senses": [
+      {"pos": "adj.", "zh": "熱的", "en": "It's very hot in summer.", "zh_tr": "夏天非常熱。"},
+      {"pos": "adj.", "zh": "辣的", "en": "She thinks that the food in Singapore is much hotter than that in Taiwan.", "zh_tr": "她認為在新加坡的食物比在臺灣的食物辛辣許多。"}
+    ]},
+    {"no": 15, "word": "island", "kk": "[ˋaɪlənd]", "senses": [
+      {"pos": "n.", "zh": "島", "en": "Taiwan is an island country.", "zh_tr": "臺灣是個島國。"}
+    ], "derived": [
+      {"word": "traffic island", "pos": "n.", "zh": "安全島", "example": "Her car hit the traffic island last night."}
+    ]},
+    {"no": 16, "word": "lake", "kk": "[lek]", "senses": [
+      {"pos": "n.", "zh": "湖", "en": "My parents plan to buy a house by the lake.", "zh_tr": "我的雙親計畫在湖邊買棟房子。"}
+    ]},
+    {"no": 17, "word": "moon", "kk": "[mun]", "senses": [
+      {"pos": "n.", "zh": "[U] 月球", "en": "When is the first record of human's landing on the moon?", "zh_tr": "人類第一次登陸月球的紀錄是什麼時候？"},
+      {"pos": "n.", "zh": "[C] 衛星", "en": "I'm not sure whether Saturn has moons or not.", "zh_tr": "我不確定土星是否有衛星。"}
+    ], "notes": ["sun、moon、earth 都是獨一無二的星體，前面一定要加冠詞 the。"]},
+    {"no": 18, "word": "mountain", "kk": "[ˋmaʊntn̩]", "senses": [
+      {"pos": "n.", "zh": "山；山脈", "en": "Peter spends lots of time climbing mountains.", "zh_tr": "Peter 花了很多時間在爬山。"}
+    ]},
+    {"no": 19, "word": "mud", "kk": "[mʌd]", "senses": [
+      {"pos": "n.", "zh": "泥", "en": "Kids, don't play in the mud!", "zh_tr": "孩子們，別在泥漿中玩耍！"}
+    ]},
+    {"no": 20, "word": "nature", "kk": "[ˋnetʃɚ]", "senses": [
+      {"pos": "n.", "zh": "自然", "en": "People who grow up in the city need to know more about nature.", "zh_tr": "在都市長大的人需要多去了解大自然。"},
+      {"pos": "n.", "zh": "天性", "en": "It's his nature to help people.", "zh_tr": "幫助他人是他的天性。"}
+    ]},
+    {"no": 21, "word": "plant", "kk": "[plænt]", "senses": [
+      {"pos": "n.", "zh": "植物", "en": "She asked her neighbor to take care of her plants when she went abroad.", "zh_tr": "她請鄰居在她出國的時候照顧她的植物。"},
+      {"pos": "v.", "zh": "種植", "en": "They plant a lot of vegetables in their backyard.", "zh_tr": "他們在後院種植很多的蔬菜。"}
+    ]},
+    {"no": 22, "word": "pond", "kk": "[pɑnd]", "senses": [
+      {"pos": "n.", "zh": "池塘", "en": "This pond is too small for sailing.", "zh_tr": "這池塘太小，沒辦法行船。"}
+    ]},
+    {"no": 23, "word": "pool", "kk": "[pul]", "senses": [
+      {"pos": "n.", "zh": "水池；水坑", "en": "Let's meet by the swimming pool this afternoon!", "zh_tr": "咱們下午游泳池旁見！"}
+    ]},
+    {"no": 24, "word": "rain", "kk": "[ren]", "senses": [
+      {"pos": "v.", "zh": "下雨", "en": "It hasn't rained a lot this year.", "zh_tr": "今年雨下得不多。"},
+      {"pos": "n.", "zh": "雨", "en": "We haven't had much rain this year.", "zh_tr": "今年雨下得不多。"}
+    ]},
+    {"no": 25, "word": "rainbow", "kk": "[ˋren͵bo]", "senses": [
+      {"pos": "n.", "zh": "彩虹", "en": "Look! There is a rainbow over there.", "zh_tr": "瞧！那裡有一道彩虹。"}
+    ]},
+    {"no": 26, "word": "rainy", "kk": "[ˋrenɪ]", "senses": [
+      {"pos": "adj.", "zh": "下雨的；多雨的", "en": "I always bring an umbrella with me in the rainy season.", "zh_tr": "我通常在雨季時，會隨身帶把傘。"}
+    ], "phrases": [
+      {"phrase": "rainy days", "zh": "艱困時刻", "example": "You have to save some money for rainy days."}
+    ]},
+    {"no": 27, "word": "river", "kk": "[ˋrɪvɚ]", "senses": [
+      {"pos": "n.", "zh": "河", "en": "It's very dangerous to swim across the river.", "zh_tr": "游泳渡這條河是非常危險的。"}
+    ]},
+    {"no": 28, "word": "rock", "kk": "[rɑk]", "senses": [
+      {"pos": "n.", "zh": "岩石", "en": "Cliffs are formed from rocks.", "zh_tr": "峭壁由岩石所組成。"}
+    ]},
+    {"no": 29, "word": "rose", "kk": "[roz]", "senses": [
+      {"pos": "n.", "zh": "玫瑰花", "en": "My mom likes to use roses to decorate the house.", "zh_tr": "我的母親喜歡用玫瑰花裝飾屋子。"}
+    ]},
+    {"no": 30, "word": "sea", "kk": "[si]", "senses": [
+      {"pos": "n.", "zh": "海", "en": "Once you try sailing on the sea, you will love that feeling.", "zh_tr": "一旦你在海上航行過，你將會愛上那種感覺。"}
+    ]},
+    {"no": 31, "word": "seed", "kk": "[sid]", "senses": [
+      {"pos": "n.", "zh": "種子；根源", "en": "These vegetables can be grown from seeds.", "zh_tr": "這些蔬菜可由種子種植而成。"}
+    ]},
+    {"no": 32, "word": "shine", "kk": "[ʃaɪn]", "forms": "shone－shone", "senses": [
+      {"pos": "v.", "zh": "照耀；發光", "en": "The sun is shining.", "zh_tr": "陽光正閃耀著。"}
+    ]},
+    {"no": 33, "word": "sky", "kk": "[skaɪ]", "senses": [
+      {"pos": "n.", "zh": "天空", "en": "Can you see the meteor shower clearly in the sky?", "zh_tr": "你能把天上的流星雨看仔細嗎？"}
+    ], "notes": ["shooting star＝meteor 流星"]},
+    {"no": 34, "word": "snow", "kk": "[sno]", "senses": [
+      {"pos": "n.", "zh": "雪", "en": "There is no snow in Taiwan except on some mountains in winter.", "zh_tr": "除了冬日的某些山區以外，臺灣不下雪。"},
+      {"pos": "v.", "zh": "下雪", "en": "It has snowed for two days already.", "zh_tr": "已經下了兩天的雪。"}
+    ]},
+    {"no": 35, "word": "snowman", "kk": "[ˋsno͵mæn]", "senses": [
+      {"pos": "n.", "zh": "雪人", "en": "Would you like to build a snowman with us?", "zh_tr": "你願意和我們一起堆雪人嗎？"}
+    ]},
+    {"no": 36, "word": "snowy", "kk": "[ˋsnoɪ]", "senses": [
+      {"pos": "adj.", "zh": "（下）雪的；多雪的", "en": "Last Christmas Eve, it was a snowy and beautiful night.", "zh_tr": "去年聖誕夜是個下雪的美麗夜晚。"}
+    ]},
+    {"no": 37, "word": "spring", "kk": "[sprɪŋ]", "senses": [
+      {"pos": "n.", "zh": "春天", "en": "In spring, many flowers are ready to blossom.", "zh_tr": "春天時，百花正準備盛開。"},
+      {"pos": "n.", "zh": "泉", "en": "Do you like to go to the hot springs?", "zh_tr": "你喜歡泡溫泉嗎？"}
+    ]},
+    {"no": 38, "word": "star", "kk": "[stɑr]", "senses": [
+      {"pos": "n.", "zh": "星", "en": "Our plan for this Friday is to watch stars.", "zh_tr": "我們本週五的計畫是觀看星星。"},
+      {"pos": "n.", "zh": "明星；傑出人物", "en": "Lisa decided to work hard to be a super star at the age of twelve.", "zh_tr": "Lisa 在十二歲時，決定努力成為超級巨星。"}
+    ]},
+    {"no": 39, "word": "sun", "kk": "[sʌn]", "senses": [
+      {"pos": "n.", "zh": "太陽", "en": "The sun has risen.", "zh_tr": "太陽已升起了。"}
+    ]},
+    {"no": 40, "word": "sunny", "kk": "[ˋsʌnɪ]", "senses": [
+      {"pos": "adj.", "zh": "暖和的；陽光普照的", "en": "If it is sunny tomorrow, we will go on a picnic.", "zh_tr": "倘若明天天氣晴朗，我們會去野餐。"},
+      {"pos": "adj.", "zh": "陽光般的", "en": "She always wears a sunny smile.", "zh_tr": "她總是帶著陽光般的笑容。"}
+    ]},
+    {"no": 41, "word": "tree", "kk": "[tri]", "senses": [
+      {"pos": "n.", "zh": "樹", "en": "There are many sparrows in this tree.", "zh_tr": "樹上有很多麻雀。"}
+    ]},
+    {"no": 42, "word": "typhoon", "kk": "[taɪˋfun]", "senses": [
+      {"pos": "n.", "zh": "颱風", "en": "Hualien was seriously hit by the typhoons last summer.", "zh_tr": "去年夏天花蓮遭到很多颱風嚴重襲擊。"}
+    ]},
+    {"no": 43, "word": "warm", "kk": "[wɔrm]", "senses": [
+      {"pos": "adj.", "zh": "暖和的", "en": "We had a warm and dry spring this year.", "zh_tr": "今年我們有個溫暖又乾燥的春天。"},
+      {"pos": "adj.", "zh": "熱情的", "en": "My parents are both warm people.", "zh_tr": "我的雙親都是熱情的人。"}
+    ]},
+    {"no": 44, "word": "weather", "kk": "[ˋwɛðɚ]", "senses": [
+      {"pos": "n.", "zh": "天氣", "en": "What's the weather like in Malaysia?", "zh_tr": "馬來西亞的天氣如何？"}
+    ], "phrases": [
+      {"phrase": "be under the weather", "zh": "身體不適（此片語源自天氣對人身體健康的影響。）", "example": "Please excuse my coughing. I've been under the weather recently."}
+    ]},
+    {"no": 45, "word": "wet", "kk": "[wɛt]", "senses": [
+      {"pos": "adj.", "zh": "（潮）溼的", "en": "The floor in the bathroom is still wet.", "zh_tr": "浴室裡的地板仍舊是溼的。"}
+    ]},
+    {"no": 46, "word": "wind", "kk": "[wɪnd]", "senses": [
+      {"pos": "n.", "zh": "風", "en": "The strong wind makes it hard to ride my bicycle.", "zh_tr": "這強風使我很難騎腳踏車。"}
+    ]},
+    {"no": 47, "word": "windy", "kk": "[ˋwɪndɪ]", "senses": [
+      {"pos": "adj.", "zh": "多風的", "en": "I don't want to stay outside because it is so windy.", "zh_tr": "我不想待在室外，因為風很大。"}
+    ]}
+  ],
+  "advanced": [
+    {"no": 1, "word": "area", "kk": "[ˋɛrɪə]", "senses": [
+      {"pos": "n.", "zh": "地區；領域", "en": "This area is famous for its green environment.", "zh_tr": "這地區以綠色環境著稱。"}
+    ]},
+    {"no": 2, "word": "branch", "kk": "[bræntʃ]", "senses": [
+      {"pos": "n.", "zh": "樹枝；支流", "en": "There are many birds singing on the branches of the pine tree.", "zh_tr": "有許多鳥停在松樹的枝頭上唱歌。"},
+      {"pos": "n.", "zh": "分行", "en": "I work in one branch of this bank.", "zh_tr": "我在這家銀行的分行工作。"}
+    ]},
+    {"no": 3, "word": "climate", "kk": "[ˋklaɪmɪt]", "senses": [
+      {"pos": "n.", "zh": "氣候", "en": "The climate in the Middle East is very dry.", "zh_tr": "中東的氣候很乾燥。"}
+    ]},
+    {"no": 4, "word": "cloud", "kk": "[klaʊd]", "senses": [
+      {"pos": "n.", "zh": "雲", "en": "There are no clouds in the sky.", "zh_tr": "天空中沒有雲。"}
+    ]},
+    {"no": 5, "word": "coast", "kk": "[kost]", "senses": [
+      {"pos": "n.", "zh": "海岸", "en": "The coast was not as clean as we had expected.", "zh_tr": "海岸並不如我們想像的乾淨。"}
+    ]},
+    {"no": 6, "word": "countryside", "kk": "[ˋkʌntrɪ͵saɪd]", "senses": [
+      {"pos": "n.", "zh": "農村；鄉間", "en": "Whenever he spends his vacation in the countryside, he feels relaxed and calm.", "zh_tr": "每當他到鄉下度假時，他就會感到放鬆與平靜。"}
+    ]},
+    {"no": 7, "word": "creature", "kk": "[ˋkritʃɚ]", "senses": [
+      {"pos": "n.", "zh": "生物（不包含植物）", "en": "The crocodile is a strange-looking creature.", "zh_tr": "鱷魚是一種外觀古怪的生物。"}
+    ], "notes": ["-ure 加在動詞後成為名詞：create 創造→creature 生物；expose 暴露→exposure 暴露；fail 失敗→failure 失敗；mix 混合→mixture 混合；please 喜歡→pleasure 愉快；press 按→pressure 壓力。"]},
+    {"no": 8, "word": "current", "kk": "[ˋkɝənt]", "senses": [
+      {"pos": "n.", "zh": "氣流；水流", "en": "Be careful when you swim in the middle of the river because the current is rapid.", "zh_tr": "當你游在河川的中央時要非常小心，因水流很湍急。"},
+      {"pos": "adj.", "zh": "目前的", "en": "Many people are very worried about the current political situation.", "zh_tr": "很多人對於目前的政治狀況很擔憂。"}
+    ]},
+    {"no": 9, "word": "degree", "kk": "[dɪˋgri]", "senses": [
+      {"pos": "n.", "zh": "度；程度", "en": "The temperature now is fourteen degrees.", "zh_tr": "現在的溫度是十四度。"},
+      {"pos": "n.", "zh": "學位", "en": "After working hard for three years, she finally got her master's degree.", "zh_tr": "在三年的努力用功下，她終於拿到碩士學位。"}
+    ], "notes": ["bachelor's degree 學士學位；master's degree 碩士學位；doctoral degree (PhD) 博士學位。"]},
+    {"no": 10, "word": "desert", "kk": "[ˋdɛzɚt]", "senses": [
+      {"pos": "n.", "zh": "沙漠", "en": "It is not easy to get water in the desert.", "zh_tr": "在沙漠中取水不易。"}
+    ], "notes": ["desert 亦可當動詞，意思為「拋棄」，但發音念 [dɪˋzɝt]，同另一個 dessert（飯後甜點）的發音。例：All her relatives deserted her."]},
+    {"no": 11, "word": "dirt", "kk": "[dɝt]", "senses": [
+      {"pos": "n.", "zh": "汙垢；泥土", "en": "The boy's clothes were covered in dirt.", "zh_tr": "這個男孩的衣服沾滿了汙垢。"}
+    ]},
+    {"no": 12, "word": "environment", "kk": "[ɪnˋvaɪrənmənt]", "senses": [
+      {"pos": "n.", "zh": "（自然）環境", "en": "More and more people devote themselves to protecting the environment.", "zh_tr": "愈來愈多人致力於保護自然環境。"}
+    ]},
+    {"no": 13, "word": "fog", "kk": "[fɑg]", "senses": [
+      {"pos": "n.", "zh": "（煙）霧", "en": "We had better not move ahead because of the heavy fog.", "zh_tr": "因為這濃霧，我們最好別再往前行。"}
+    ]},
+    {"no": 14, "word": "foggy", "kk": "[ˋfɑgɪ]", "senses": [
+      {"pos": "adj.", "zh": "有霧的", "en": "London is a foggy city.", "zh_tr": "倫敦是個多霧的城市。"}
+    ]},
+    {"no": 15, "word": "forest", "kk": "[ˋfɔrɪst]", "senses": [
+      {"pos": "n.", "zh": "森林", "en": "A forest is home to many animals.", "zh_tr": "森林是很多動物的家。"}
+    ]},
+    {"no": 16, "word": "freezing", "kk": "[ˋfrizɪŋ]", "senses": [
+      {"pos": "adj.", "zh": "極冷的", "en": "It is freezing outside.", "zh_tr": "戶外冷極了。"}
+    ]},
+    {"no": 17, "word": "humid", "kk": "[ˋhjumɪd]", "senses": [
+      {"pos": "adj.", "zh": "潮溼的", "en": "Can you stand the humid weather?", "zh_tr": "你能忍受這潮溼的天氣嗎？"}
+    ]},
+    {"no": 18, "word": "leaf", "kk": "[lif]", "senses": [
+      {"pos": "n.", "zh": "葉子", "en": "When autumn comes, most of the leaves fall down to the ground.", "zh_tr": "當秋天來臨時，樹葉會飄落到地上。"}
+    ]},
+    {"no": 19, "word": "lightning", "kk": "[ˋlaɪtnɪŋ]", "senses": [
+      {"pos": "n.", "zh": "閃電", "en": "After the lightning came the thunder.", "zh_tr": "閃電後接著是雷聲。"}
+    ]},
+    {"no": 20, "word": "natural", "kk": "[ˋnætʃərəl]", "senses": [
+      {"pos": "adj.", "zh": "自然的", "en": "She likes to live in a natural environment.", "zh_tr": "她喜歡住在自然的環境裡。"}
+    ]},
+    {"no": 21, "word": "ocean", "kk": "[ˋoʃən]", "senses": [
+      {"pos": "n.", "zh": "海洋", "en": "People who live in Hualien can approach the Pacific Ocean easily.", "zh_tr": "住在花蓮的人們可以很容易地接近太平洋。"},
+      {"pos": "n.", "zh": "海", "en": "Some people prefer swimming in the ocean to swimming in a pool.", "zh_tr": "有些人喜歡在海裡游泳勝過游泳池。"}
+    ]},
+    {"no": 22, "word": "plain", "kk": "[plen]", "senses": [
+      {"pos": "n.", "zh": "曠野；平原", "en": "The plain is divided by several branches of that famous river.", "zh_tr": "這平原被那著名河川的幾條支流所切割。"},
+      {"pos": "adj.", "zh": "樸實的", "en": "She likes to wear plain clothes to work.", "zh_tr": "她喜歡穿樸實的衣服上班。"},
+      {"pos": "adj.", "zh": "明顯的", "en": "It's very plain to see that he fell in love with her.", "zh_tr": "他和她陷入熱戀是很明顯的事。"},
+      {"pos": "adv.", "zh": "完全地", "en": "What you did was just plain silly.", "zh_tr": "你所做的事真是愚蠢。"}
+    ]},
+    {"no": 23, "word": "planet", "kk": "[ˋplænɪt]", "senses": [
+      {"pos": "n.", "zh": "行星", "en": "My brother doesn't like to read, except for some articles about planets and moons.", "zh_tr": "我的弟弟不愛讀書，除非是一些關於行星和衛星的文章。"}
+    ]},
+    {"no": 24, "word": "root", "kk": "[rut]", "senses": [
+      {"pos": "n.", "zh": "根", "en": "Some vegetables we eat are the roots of their plants.", "zh_tr": "我們吃的某些蔬菜是植物的根部。"}
+    ]},
+    {"no": 25, "word": "sand", "kk": "[sænd]", "senses": [
+      {"pos": "n.", "zh": "沙", "en": "To build a sand castle on the beach is fun.", "zh_tr": "在沙灘上蓋一座沙堡是件樂事。"}
+    ]},
+    {"no": 26, "word": "scene", "kk": "[sin]", "senses": [
+      {"pos": "n.", "zh": "景色；場景", "en": "It is such a nice scene that you may take a picture here.", "zh_tr": "這風景是如此的美麗，也許你可以在這照張相。"}
+    ]},
+    {"no": 27, "word": "scenery", "kk": "[ˋsinərɪ]", "senses": [
+      {"pos": "n.", "zh": "（自然）風景", "en": "I am fascinated by this seaside scenery.", "zh_tr": "我被這海岸風景深深吸引。"}
+    ]},
+    {"no": 28, "word": "scenic", "kk": "[ˋsinɪk]", "senses": [
+      {"pos": "adj.", "zh": "風景優美的", "en": "The scenic place attracts many visitors.", "zh_tr": "這風景優美的地方吸引很多的旅客。"}
+    ]},
+    {"no": 29, "word": "shore", "kk": "[ʃor]", "senses": [
+      {"pos": "n.", "zh": "濱；岸", "en": "You will walk for a long distance along the shore.", "zh_tr": "沿著岸邊走，你將步行很長一段距離。"}
+    ]},
+    {"no": 30, "word": "shower", "kk": "[ˋʃaʊɚ]", "senses": [
+      {"pos": "n.", "zh": "陣雨；淋浴", "en": "Owing to the shower, I couldn't get to school on time.", "zh_tr": "因為那場陣雨，我沒辦法準時到學校去。"}
+    ]},
+    {"no": 31, "word": "stone", "kk": "[ston]", "senses": [
+      {"pos": "n.", "zh": "石頭", "en": "This wall is made of stones.", "zh_tr": "這是一道石牆。"}
+    ]},
+    {"no": 32, "word": "storm", "kk": "[stɔrm]", "senses": [
+      {"pos": "n.", "zh": "暴風雨", "en": "Many trees were blown down in the storm last night.", "zh_tr": "很多樹在昨晚的暴風雨中被吹倒。"}
+    ]},
+    {"no": 33, "word": "stormy", "kk": "[ˋstɔrmɪ]", "senses": [
+      {"pos": "adj.", "zh": "暴風雨的", "en": "We will never forget that stormy night when all the trees were blown down by the heavy rain and big wind.", "zh_tr": "我們永遠不會忘記那個所有樹木被大雨和狂風所吹倒的暴風夜。"}
+    ]},
+    {"no": 34, "word": "stream", "kk": "[strim]", "senses": [
+      {"pos": "n.", "zh": "小河（溪）", "en": "Kids love to play in this stream.", "zh_tr": "孩子們喜歡在這小溪中玩耍。"}
+    ]},
+    {"no": 35, "word": "temperature", "kk": "[ˋtɛmprətʃɚ]", "senses": [
+      {"pos": "n.", "zh": "氣溫；體溫", "en": "The temperature dropped right after the heavy rain.", "zh_tr": "大雨過後，氣溫驟降。"}
+    ]},
+    {"no": 36, "word": "thunder", "kk": "[ˋθʌndɚ]", "senses": [
+      {"pos": "n.", "zh": "雷", "en": "The sky became dark, and then we heard thunder.", "zh_tr": "天空變黑，接著我們就聽到雷聲。"}
+    ]},
+    {"no": 37, "word": "universe", "kk": "[ˋjunə͵vɝs]", "senses": [
+      {"pos": "n.", "zh": "宇宙", "en": "The universe is so big that its size is not easily calculated.", "zh_tr": "宇宙之大，難以計算。"}
+    ]},
+    {"no": 38, "word": "valley", "kk": "[ˋvælɪ]", "senses": [
+      {"pos": "n.", "zh": "山谷；流域", "en": "The guide suggested that we should camp in this valley.", "zh_tr": "嚮導建議我們應該在這山谷紮營。"}
+    ]},
+    {"no": 39, "word": "village", "kk": "[ˋvɪlɪdʒ]", "senses": [
+      {"pos": "n.", "zh": "村莊；村民", "en": "My sister-in-law comes from a fishing village.", "zh_tr": "我的嫂嫂來自漁村。"}
+    ]},
+    {"no": 40, "word": "waterfall", "kk": "[ˋwɔtɚ͵fɔl]", "senses": [
+      {"pos": "n.", "zh": "瀑布", "en": "Niagara Falls is the most famous waterfall in North America.", "zh_tr": "尼加拉瓜瀑布是北美洲最著名的瀑布。"}
+    ]},
+    {"no": 41, "word": "wood", "kk": "[wʊd]", "senses": [
+      {"pos": "n.", "zh": "木頭", "en": "The cups at that restaurant are made of wood.", "zh_tr": "那家餐廳的杯子是用木頭製成的。"}
+    ]},
+    {"no": 42, "word": "wooden", "kk": "[ˋwʊdn̩]", "senses": [
+      {"pos": "adj.", "zh": "木製的", "en": "I do love this wooden chair.", "zh_tr": "我真的很喜歡這張木製椅。"}
+    ]},
+    {"no": 43, "word": "woods", "kk": "[wʊdz]", "senses": [
+      {"pos": "n.", "zh": "樹林；森林", "en": "The only shortcut to the town is to go through the woods.", "zh_tr": "要到城裡的唯一捷徑就是穿越這座森林。"}
+    ]}
+  ],
+  "exercises": {
+    "answer_source": "答案已依課本解答頁核對（2026-07-12，解答頁 Unit 23 244~246）",
+    "reading": {
+      "title": "Reading Comprehension",
+      "dialogue": [
+        {"speaker": "", "text": "After working hard for twenty years, Dennis decided to make his dream come true — to spend half a year enjoying nature around the world."},
+        {"speaker": "", "text": "Once, he camped by a lake in the mountains."},
+        {"speaker": "", "text": "At night, he enjoyed watching stars in the sky; in the morning, he walked slowly to breathe the fresh air in the countryside."},
+        {"speaker": "", "text": "Also, he took a seven-day trip to ride a scooter along the coast."},
+        {"speaker": "", "text": "It is the first time for him to listen to the sound of the sea and to experience the hot weather under the sunshine."},
+        {"speaker": "", "text": "On the same day, he stood in the heavy rain and then saw a beautiful rainbow above the sea."},
+        {"speaker": "", "text": "After seeing so many beautiful places, he thought he really made the correct decision."},
+        {"speaker": "", "text": "Therefore, when he came back from traveling, he kept telling his children and friends, \"Save some money and go on different trips! It is worth doing!\""}
+      ],
+      "questions": [
+        {"q": "How did Dennis make his dream come true?", "options": ["To ride a bike.", "To go shopping.", "To breathe the air in the city.", "To experience nature."], "answer": 3},
+        {"q": "What can you most possibly see if you travel along the coast in the summer?", "options": ["The sea.", "Roses on the rocks.", "A shopping mall.", "A snowman."], "answer": 0},
+        {"q": "Which of the following is WRONG?", "options": ["This is a story about Dennis.", "Dennis likes to travel.", "Dennis doesn't want his kids to take a trip.", "It seems that Dennis prefers seeing nature to visiting a museum."], "answer": 2},
+        {"q": "Which way did Dennis NOT use to experience nature?", "options": ["Watching stars in the sky.", "Riding a bike along the coast.", "Enjoying the hot weather under the sunshine.", "Standing in the heavy rain."], "answer": 1}
+      ]
+    },
+    "mc": {
+      "questions": [
+        {"q": "The ________ blew hard during the typhoon.", "options": ["earth", "wind", "snow", "moon"], "answer": 1},
+        {"q": "Keelung has a ________ climate, so it takes a long time for clothes to dry.", "options": ["warm", "cold", "humid", "dry"], "answer": 2},
+        {"q": "My brother has a high fever because his body ________ is over thirty-nine degrees.", "options": ["temperature", "climate", "branch", "environment"], "answer": 0},
+        {"q": "There are a lot of rocks along Taiwan's east ________.", "options": ["coast", "plain", "scene", "forest"], "answer": 0},
+        {"q": "There is a ________ between the two hills.", "options": ["shore", "valley", "root", "grass"], "answer": 1},
+        {"q": "It was raining so hard, and there was ________ in the sky.", "options": ["stone", "planet", "waterfall", "lightning"], "answer": 3},
+        {"q": "We didn't go to school yesterday because of the ________.", "options": ["root", "typhoon", "sand", "current"], "answer": 1},
+        {"q": "My hair and clothes got ________ in the rain.", "options": ["dry", "wet", "foggy", "freezing"], "answer": 1},
+        {"q": "We should protect our ________ for the future generations.", "options": ["environment", "area", "branch", "countryside"], "answer": 0},
+        {"q": "My little sister is very afraid of the sound of ________.", "options": ["fog", "light", "thunder", "nature"], "answer": 2},
+        {"q": "The heater can keep you ________ in winter.", "options": ["dry", "cool", "warm", "cold"], "answer": 2},
+        {"q": "I've been under the ________ for the last few days. I have a headache and a sore throat.", "options": ["climate", "weather", "nature", "scene"], "answer": 1},
+        {"q": "His wife's favorite ________ is the pink rose. He decides to buy some for her on her birthday.", "options": ["stone", "cloud", "tree", "flower"], "answer": 3},
+        {"q": "Water freezes at zero ________.", "options": ["grades", "scores", "degrees", "scales"], "answer": 2},
+        {"q": "In autumn, most of the ________ turn orange and red.", "options": ["leaves", "sands", "roots", "rocks"], "answer": 0},
+        {"q": "The couple are ________ lovers. They like to take a trip to the countryside.", "options": ["climate", "nature", "plain", "ocean"], "answer": 1},
+        {"q": "The climate of the ________ must be very hot and dry.", "options": ["beach", "dessert", "desert", "waterfall"], "answer": 2}
+      ]
+    }
+  }
+}

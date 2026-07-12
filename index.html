@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 23｜地理、天氣、自然界 Geography, Weather & Nature</title>
+<style>
+:root{
+  --bg:#f7f5ef; --card:#ffffff; --ink:#2d3436; --sub:#6b7280;
+  --main:#2f7d6d; --main-soft:#e3f2ee; --accent:#e8833a; --accent-soft:#fdeede;
+  --danger:#c0392b; --danger-soft:#fdecea; --ok:#2e8b57; --ok-soft:#e6f4ea;
+  --line:#e5e0d5; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#2f7d6d,#3a9683);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{font-size:1.45rem;letter-spacing:.5px}
+header h1 .en{font-weight:400;opacity:.85;font-size:1.1rem}
+header .sub{font-size:.85rem;opacity:.8;margin-top:2px}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.chip{border:none;border-radius:999px;padding:7px 18px;font-size:.95rem;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.chip.on{background:#fff;color:var(--main);font-weight:700}
+main{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.btn{display:inline-block;border:none;border-radius:14px;padding:13px 22px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--main);color:#fff;margin:4px 4px 4px 0;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--main-soft);color:var(--main)}
+.btn.warm{background:var(--accent)}
+.btn.warm-soft{background:var(--accent-soft);color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--sub);border:1.5px solid var(--line)}
+.btn.small{padding:8px 14px;font-size:.92rem;font-weight:600}
+.btn.big{width:100%;padding:16px;font-size:1.15rem;margin:6px 0}
+.btn:disabled{opacity:.4;cursor:default}
+.menu-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;cursor:pointer;font-family:inherit;font-size:1rem}
+.menu-item .ico{font-size:1.7rem}
+.menu-item .t{font-size:1.08rem;font-weight:700}
+.menu-item .d{font-size:.85rem;color:var(--sub)}
+.menu-item:active{background:var(--main-soft)}
+.pbar{height:10px;background:#e8e4da;border-radius:99px;overflow:hidden;margin:10px 0}
+.pbar>div{height:100%;background:linear-gradient(90deg,#3a9683,#6fc2ae);border-radius:99px;transition:width .3s}
+.word-big{font-size:2.5rem;font-weight:800;text-align:center;letter-spacing:.5px;margin:6px 0 2px}
+.kk{text-align:center;color:var(--sub);font-size:1.1rem;font-family:"Segoe UI","Arial",sans-serif}
+.tag{display:inline-block;background:var(--main-soft);color:var(--main);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;margin-right:6px}
+.tag.adv{background:var(--accent-soft);color:var(--accent)}
+.tag.forms{background:#eef2fb;color:#4a6fb5}
+.sense{margin:12px 0;padding:12px 14px;background:#fbfaf6;border:1px solid var(--line);border-radius:12px}
+.sense .zh{font-weight:700;font-size:1.05rem}
+.sense .en{margin-top:6px;font-size:1.05rem;color:#1f2d3d;font-family:Georgia,"Times New Roman",serif}
+.sense .tr{color:var(--sub);font-size:.95rem;margin-top:2px}
+.extra{margin:10px 0;padding:10px 14px;border-radius:12px;font-size:.95rem}
+.extra.ph{background:#eef7ee;border:1px solid #d4e8d4}
+.extra.dv{background:#fdf6ec;border:1px solid #f0e2c8}
+.extra.nt{background:#f0f4fa;border:1px solid #d8e2f0}
+.extra b{display:block;margin-bottom:2px}
+.center{text-align:center}
+.muted{color:var(--sub);font-size:.9rem}
+.w{cursor:pointer;border-radius:4px;padding:0 1px}
+.w:active,.w.hl{background:#ffe9a8}
+.opt{display:block;width:100%;text-align:left;background:#fbfaf6;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;font-size:1.02rem;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.5}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--danger-soft);border-color:var(--danger)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.speech-box{background:#fbfaf6;border:1.5px dashed var(--line);border-radius:12px;padding:14px;margin:10px 0;min-height:56px;font-size:1.05rem}
+.good{color:var(--ok);font-weight:700}
+.bad{color:var(--danger)}
+.banner{background:var(--accent-soft);border:1px solid #f2d9be;border-radius:12px;padding:12px 14px;font-size:.92rem;margin-bottom:12px}
+.day-row{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--line);font-size:.98rem}
+.day-row:last-child{border-bottom:none}
+.pill{background:var(--main-soft);color:var(--main);border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:700}
+input[type=number]{font-size:1.3rem;padding:10px;width:110px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-family:inherit}
+.dlg-line{margin:6px 0;font-size:1rem;font-family:Georgia,serif}
+.dlg-line .sp{font-weight:700;color:var(--main);font-family:inherit}
+.topnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ref-tb{border-collapse:collapse;width:100%;font-size:.95rem}
+.ref-tb th{background:var(--main-soft);color:var(--main);padding:6px 8px;border:1px solid var(--line);white-space:nowrap}
+.ref-tb td{padding:5px 8px;border:1px solid var(--line);text-align:center}
+.score-big{font-size:2.6rem;font-weight:800;color:var(--main);text-align:center}
+.grid2{display:flex;gap:10px}
+.grid2 .btn{flex:1;margin:0}
+@media(max-width:420px){body{font-size:17px}.word-big{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Unit 23｜地理、天氣、自然界 <span class="en">Geography, Weather & Nature</span></h1>
+  <div class="sub">國中英語超強字彙 Super 2500 · 分步驟學習</div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="app"></main>
+<script>
+const DATA = {"unit": 23, "topic_zh": "地理、天氣、自然界", "topic_en": "Geography, Weather & Nature", "book": "國中英語超強字彙 Super 2500", "track": {"basic": "曲目 046", "advanced": "曲目 047"}, "basic": [{"no": 1, "word": "air", "kk": "[ɛr]", "senses": [{"pos": "n.", "zh": "空氣；大氣", "en": "Without air, people can't survive.", "zh_tr": "沒有空氣，人類無法存活。"}]}, {"no": 2, "word": "bank", "kk": "[bæŋk]", "senses": [{"pos": "n.", "zh": "堤；岸", "en": "I used to play with my neighbors on the river bank when I was little.", "zh_tr": "當我還是孩子的時候，我常和我的鄰居在河堤上玩。"}, {"pos": "n.", "zh": "銀行", "en": "I usually save money in the bank.", "zh_tr": "我常在這家銀行存錢。"}]}, {"no": 3, "word": "beach", "kk": "[bitʃ]", "senses": [{"pos": "n.", "zh": "海灘；海濱", "en": "We spent our holiday on the beach.", "zh_tr": "我們把假期都花在海灘上。"}]}, {"no": 4, "word": "blow", "kk": "[blo]", "forms": "blew－blown", "senses": [{"pos": "v.", "zh": "吹", "en": "Why don't you blow the whistle to get the students' attention?", "zh_tr": "為何不吹口哨來吸引學生的注意？"}, {"pos": "v.", "zh": "隨風飄", "en": "Our national flag is blowing in the wind.", "zh_tr": "我們的國旗在風中飄揚。"}]}, {"no": 5, "word": "clear", "kk": "[klɪr]", "senses": [{"pos": "adj.", "zh": "晴朗的", "en": "The sky is really clear, and we may see many stars later.", "zh_tr": "天空非常晴朗，也許待會兒我們可以見到很多的星星。"}, {"pos": "adj.", "zh": "清楚的", "en": "I am not quite clear about this problem.", "zh_tr": "我對這問題還不是很清楚。"}]}, {"no": 6, "word": "cloudy", "kk": "[ˋklaʊdɪ]", "senses": [{"pos": "adj.", "zh": "多雲的", "en": "According to the weather forecast, it will be cloudy in the coming week.", "zh_tr": "根據氣象預報，未來一週將是多雲的天氣。"}]}, {"no": 7, "word": "cold", "kk": "[kold]", "senses": [{"pos": "adj.", "zh": "寒冷的", "en": "On our way to Mount Ali, it was bitterly cold.", "zh_tr": "在我們去阿里山的路上，天氣非常冷。"}, {"pos": "adj.", "zh": "冷漠的", "en": "The owner is very cold to her customers.", "zh_tr": "這個老闆對她的顧客很冷淡。"}]}, {"no": 8, "word": "cool", "kk": "[kul]", "senses": [{"pos": "adj.", "zh": "涼爽的", "en": "The hall is nice and cool.", "zh_tr": "大廳既漂亮又涼爽。"}]}, {"no": 9, "word": "dry", "kk": "[draɪ]", "senses": [{"pos": "adj.", "zh": "乾（燥）的", "en": "The weather here in winter is very dry.", "zh_tr": "這裡冬天的天氣很乾燥。"}]}, {"no": 10, "word": "earth", "kk": "[ɝθ]", "senses": [{"pos": "n.", "zh": "地球（需大寫）；泥土", "en": "The Earth revolves around the sun.", "zh_tr": "地球繞著太陽轉。"}]}, {"no": 11, "word": "flower", "kk": "[ˋflaʊɚ]", "senses": [{"pos": "n.", "zh": "花", "en": "What's your favorite kind of flower — roses, sunflowers, or something else?", "zh_tr": "你最愛哪一種花，玫瑰、向日葵或是其他的花？"}]}, {"no": 12, "word": "grass", "kk": "[græs]", "senses": [{"pos": "n.", "zh": "草（地）；牧地", "en": "The students are sitting on the grass.", "zh_tr": "學生們正坐在草地上。"}]}, {"no": 13, "word": "hill", "kk": "[hɪl]", "senses": [{"pos": "n.", "zh": "小山；丘陵", "en": "Our village stands on a hill.", "zh_tr": "我們的村莊座落在小山上。"}]}, {"no": 14, "word": "hot", "kk": "[hɑt]", "senses": [{"pos": "adj.", "zh": "熱的", "en": "It's very hot in summer.", "zh_tr": "夏天非常熱。"}, {"pos": "adj.", "zh": "辣的", "en": "She thinks that the food in Singapore is much hotter than that in Taiwan.", "zh_tr": "她認為在新加坡的食物比在臺灣的食物辛辣許多。"}]}, {"no": 15, "word": "island", "kk": "[ˋaɪlənd]", "senses": [{"pos": "n.", "zh": "島", "en": "Taiwan is an island country.", "zh_tr": "臺灣是個島國。"}], "derived": [{"word": "traffic island", "pos": "n.", "zh": "安全島", "example": "Her car hit the traffic island last night."}]}, {"no": 16, "word": "lake", "kk": "[lek]", "senses": [{"pos": "n.", "zh": "湖", "en": "My parents plan to buy a house by the lake.", "zh_tr": "我的雙親計畫在湖邊買棟房子。"}]}, {"no": 17, "word": "moon", "kk": "[mun]", "senses": [{"pos": "n.", "zh": "[U] 月球", "en": "When is the first record of human's landing on the moon?", "zh_tr": "人類第一次登陸月球的紀錄是什麼時候？"}, {"pos": "n.", "zh": "[C] 衛星", "en": "I'm not sure whether Saturn has moons or not.", "zh_tr": "我不確定土星是否有衛星。"}], "notes": ["sun、moon、earth 都是獨一無二的星體，前面一定要加冠詞 the。"]}, {"no": 18, "word": "mountain", "kk": "[ˋmaʊntn̩]", "senses": [{"pos": "n.", "zh": "山；山脈", "en": "Peter spends lots of time climbing mountains.", "zh_tr": "Peter 花了很多時間在爬山。"}]}, {"no": 19, "word": "mud", "kk": "[mʌd]", "senses": [{"pos": "n.", "zh": "泥", "en": "Kids, don't play in the mud!", "zh_tr": "孩子們，別在泥漿中玩耍！"}]}, {"no": 20, "word": "nature", "kk": "[ˋnetʃɚ]", "senses": [{"pos": "n.", "zh": "自然", "en": "People who grow up in the city need to know more about nature.", "zh_tr": "在都市長大的人需要多去了解大自然。"}, {"pos": "n.", "zh": "天性", "en": "It's his nature to help people.", "zh_tr": "幫助他人是他的天性。"}]}, {"no": 21, "word": "plant", "kk": "[plænt]", "senses": [{"pos": "n.", "zh": "植物", "en": "She asked her neighbor to take care of her plants when she went abroad.", "zh_tr": "她請鄰居在她出國的時候照顧她的植物。"}, {"pos": "v.", "zh": "種植", "en": "They plant a lot of vegetables in their backyard.", "zh_tr": "他們在後院種植很多的蔬菜。"}]}, {"no": 22, "word": "pond", "kk": "[pɑnd]", "senses": [{"pos": "n.", "zh": "池塘", "en": "This pond is too small for sailing.", "zh_tr": "這池塘太小，沒辦法行船。"}]}, {"no": 23, "word": "pool", "kk": "[pul]", "senses": [{"pos": "n.", "zh": "水池；水坑", "en": "Let's meet by the swimming pool this afternoon!", "zh_tr": "咱們下午游泳池旁見！"}]}, {"no": 24, "word": "rain", "kk": "[ren]", "senses": [{"pos": "v.", "zh": "下雨", "en": "It hasn't rained a lot this year.", "zh_tr": "今年雨下得不多。"}, {"pos": "n.", "zh": "雨", "en": "We haven't had much rain this year.", "zh_tr": "今年雨下得不多。"}]}, {"no": 25, "word": "rainbow", "kk": "[ˋren͵bo]", "senses": [{"pos": "n.", "zh": "彩虹", "en": "Look! There is a rainbow over there.", "zh_tr": "瞧！那裡有一道彩虹。"}]}, {"no": 26, "word": "rainy", "kk": "[ˋrenɪ]", "senses": [{"pos": "adj.", "zh": "下雨的；多雨的", "en": "I always bring an umbrella with me in the rainy season.", "zh_tr": "我通常在雨季時，會隨身帶把傘。"}], "phrases": [{"phrase": "rainy days", "zh": "艱困時刻", "example": "You have to save some money for rainy days."}]}, {"no": 27, "word": "river", "kk": "[ˋrɪvɚ]", "senses": [{"pos": "n.", "zh": "河", "en": "It's very dangerous to swim across the river.", "zh_tr": "游泳渡這條河是非常危險的。"}]}, {"no": 28, "word": "rock", "kk": "[rɑk]", "senses": [{"pos": "n.", "zh": "岩石", "en": "Cliffs are formed from rocks.", "zh_tr": "峭壁由岩石所組成。"}]}, {"no": 29, "word": "rose", "kk": "[roz]", "senses": [{"pos": "n.", "zh": "玫瑰花", "en": "My mom likes to use roses to decorate the house.", "zh_tr": "我的母親喜歡用玫瑰花裝飾屋子。"}]}, {"no": 30, "word": "sea", "kk": "[si]", "senses": [{"pos": "n.", "zh": "海", "en": "Once you try sailing on the sea, you will love that feeling.", "zh_tr": "一旦你在海上航行過，你將會愛上那種感覺。"}]}, {"no": 31, "word": "seed", "kk": "[sid]", "senses": [{"pos": "n.", "zh": "種子；根源", "en": "These vegetables can be grown from seeds.", "zh_tr": "這些蔬菜可由種子種植而成。"}]}, {"no": 32, "word": "shine", "kk": "[ʃaɪn]", "forms": "shone－shone", "senses": [{"pos": "v.", "zh": "照耀；發光", "en": "The sun is shining.", "zh_tr": "陽光正閃耀著。"}]}, {"no": 33, "word": "sky", "kk": "[skaɪ]", "senses": [{"pos": "n.", "zh": "天空", "en": "Can you see the meteor shower clearly in the sky?", "zh_tr": "你能把天上的流星雨看仔細嗎？"}], "notes": ["shooting star＝meteor 流星"]}, {"no": 34, "word": "snow", "kk": "[sno]", "senses": [{"pos": "n.", "zh": "雪", "en": "There is no snow in Taiwan except on some mountains in winter.", "zh_tr": "除了冬日的某些山區以外，臺灣不下雪。"}, {"pos": "v.", "zh": "下雪", "en": "It has snowed for two days already.", "zh_tr": "已經下了兩天的雪。"}]}, {"no": 35, "word": "snowman", "kk": "[ˋsno͵mæn]", "senses": [{"pos": "n.", "zh": "雪人", "en": "Would you like to build a snowman with us?", "zh_tr": "你願意和我們一起堆雪人嗎？"}]}, {"no": 36, "word": "snowy", "kk": "[ˋsnoɪ]", "senses": [{"pos": "adj.", "zh": "（下）雪的；多雪的", "en": "Last Christmas Eve, it was a snowy and beautiful night.", "zh_tr": "去年聖誕夜是個下雪的美麗夜晚。"}]}, {"no": 37, "word": "spring", "kk": "[sprɪŋ]", "senses": [{"pos": "n.", "zh": "春天", "en": "In spring, many flowers are ready to blossom.", "zh_tr": "春天時，百花正準備盛開。"}, {"pos": "n.", "zh": "泉", "en": "Do you like to go to the hot springs?", "zh_tr": "你喜歡泡溫泉嗎？"}]}, {"no": 38, "word": "star", "kk": "[stɑr]", "senses": [{"pos": "n.", "zh": "星", "en": "Our plan for this Friday is to watch stars.", "zh_tr": "我們本週五的計畫是觀看星星。"}, {"pos": "n.", "zh": "明星；傑出人物", "en": "Lisa decided to work hard to be a super star at the age of twelve.", "zh_tr": "Lisa 在十二歲時，決定努力成為超級巨星。"}]}, {"no": 39, "word": "sun", "kk": "[sʌn]", "senses": [{"pos": "n.", "zh": "太陽", "en": "The sun has risen.", "zh_tr": "太陽已升起了。"}]}, {"no": 40, "word": "sunny", "kk": "[ˋsʌnɪ]", "senses": [{"pos": "adj.", "zh": "暖和的；陽光普照的", "en": "If it is sunny tomorrow, we will go on a picnic.", "zh_tr": "倘若明天天氣晴朗，我們會去野餐。"}, {"pos": "adj.", "zh": "陽光般的", "en": "She always wears a sunny smile.", "zh_tr": "她總是帶著陽光般的笑容。"}]}, {"no": 41, "word": "tree", "kk": "[tri]", "senses": [{"pos": "n.", "zh": "樹", "en": "There are many sparrows in this tree.", "zh_tr": "樹上有很多麻雀。"}]}, {"no": 42, "word": "typhoon", "kk": "[taɪˋfun]", "senses": [{"pos": "n.", "zh": "颱風", "en": "Hualien was seriously hit by the typhoons last summer.", "zh_tr": "去年夏天花蓮遭到很多颱風嚴重襲擊。"}]}, {"no": 43, "word": "warm", "kk": "[wɔrm]", "senses": [{"pos": "adj.", "zh": "暖和的", "en": "We had a warm and dry spring this year.", "zh_tr": "今年我們有個溫暖又乾燥的春天。"}, {"pos": "adj.", "zh": "熱情的", "en": "My parents are both warm people.", "zh_tr": "我的雙親都是熱情的人。"}]}, {"no": 44, "word": "weather", "kk": "[ˋwɛðɚ]", "senses": [{"pos": "n.", "zh": "天氣", "en": "What's the weather like in Malaysia?", "zh_tr": "馬來西亞的天氣如何？"}], "phrases": [{"phrase": "be under the weather", "zh": "身體不適（此片語源自天氣對人身體健康的影響。）", "example": "Please excuse my coughing. I've been under the weather recently."}]}, {"no": 45, "word": "wet", "kk": "[wɛt]", "senses": [{"pos": "adj.", "zh": "（潮）溼的", "en": "The floor in the bathroom is still wet.", "zh_tr": "浴室裡的地板仍舊是溼的。"}]}, {"no": 46, "word": "wind", "kk": "[wɪnd]", "senses": [{"pos": "n.", "zh": "風", "en": "The strong wind makes it hard to ride my bicycle.", "zh_tr": "這強風使我很難騎腳踏車。"}]}, {"no": 47, "word": "windy", "kk": "[ˋwɪndɪ]", "senses": [{"pos": "adj.", "zh": "多風的", "en": "I don't want to stay outside because it is so windy.", "zh_tr": "我不想待在室外，因為風很大。"}]}], "advanced": [{"no": 1, "word": "area", "kk": "[ˋɛrɪə]", "senses": [{"pos": "n.", "zh": "地區；領域", "en": "This area is famous for its green environment.", "zh_tr": "這地區以綠色環境著稱。"}]}, {"no": 2, "word": "branch", "kk": "[bræntʃ]", "senses": [{"pos": "n.", "zh": "樹枝；支流", "en": "There are many birds singing on the branches of the pine tree.", "zh_tr": "有許多鳥停在松樹的枝頭上唱歌。"}, {"pos": "n.", "zh": "分行", "en": "I work in one branch of this bank.", "zh_tr": "我在這家銀行的分行工作。"}]}, {"no": 3, "word": "climate", "kk": "[ˋklaɪmɪt]", "senses": [{"pos": "n.", "zh": "氣候", "en": "The climate in the Middle East is very dry.", "zh_tr": "中東的氣候很乾燥。"}]}, {"no": 4, "word": "cloud", "kk": "[klaʊd]", "senses": [{"pos": "n.", "zh": "雲", "en": "There are no clouds in the sky.", "zh_tr": "天空中沒有雲。"}]}, {"no": 5, "word": "coast", "kk": "[kost]", "senses": [{"pos": "n.", "zh": "海岸", "en": "The coast was not as clean as we had expected.", "zh_tr": "海岸並不如我們想像的乾淨。"}]}, {"no": 6, "word": "countryside", "kk": "[ˋkʌntrɪ͵saɪd]", "senses": [{"pos": "n.", "zh": "農村；鄉間", "en": "Whenever he spends his vacation in the countryside, he feels relaxed and calm.", "zh_tr": "每當他到鄉下度假時，他就會感到放鬆與平靜。"}]}, {"no": 7, "word": "creature", "kk": "[ˋkritʃɚ]", "senses": [{"pos": "n.", "zh": "生物（不包含植物）", "en": "The crocodile is a strange-looking creature.", "zh_tr": "鱷魚是一種外觀古怪的生物。"}], "notes": ["-ure 加在動詞後成為名詞：create 創造→creature 生物；expose 暴露→exposure 暴露；fail 失敗→failure 失敗；mix 混合→mixture 混合；please 喜歡→pleasure 愉快；press 按→pressure 壓力。"]}, {"no": 8, "word": "current", "kk": "[ˋkɝənt]", "senses": [{"pos": "n.", "zh": "氣流；水流", "en": "Be careful when you swim in the middle of the river because the current is rapid.", "zh_tr": "當你游在河川的中央時要非常小心，因水流很湍急。"}, {"pos": "adj.", "zh": "目前的", "en": "Many people are very worried about the current political situation.", "zh_tr": "很多人對於目前的政治狀況很擔憂。"}]}, {"no": 9, "word": "degree", "kk": "[dɪˋgri]", "senses": [{"pos": "n.", "zh": "度；程度", "en": "The temperature now is fourteen degrees.", "zh_tr": "現在的溫度是十四度。"}, {"pos": "n.", "zh": "學位", "en": "After working hard for three years, she finally got her master's degree.", "zh_tr": "在三年的努力用功下，她終於拿到碩士學位。"}], "notes": ["bachelor's degree 學士學位；master's degree 碩士學位；doctoral degree (PhD) 博士學位。"]}, {"no": 10, "word": "desert", "kk": "[ˋdɛzɚt]", "senses": [{"pos": "n.", "zh": "沙漠", "en": "It is not easy to get water in the desert.", "zh_tr": "在沙漠中取水不易。"}], "notes": ["desert 亦可當動詞，意思為「拋棄」，但發音念 [dɪˋzɝt]，同另一個 dessert（飯後甜點）的發音。例：All her relatives deserted her."]}, {"no": 11, "word": "dirt", "kk": "[dɝt]", "senses": [{"pos": "n.", "zh": "汙垢；泥土", "en": "The boy's clothes were covered in dirt.", "zh_tr": "這個男孩的衣服沾滿了汙垢。"}]}, {"no": 12, "word": "environment", "kk": "[ɪnˋvaɪrənmənt]", "senses": [{"pos": "n.", "zh": "（自然）環境", "en": "More and more people devote themselves to protecting the environment.", "zh_tr": "愈來愈多人致力於保護自然環境。"}]}, {"no": 13, "word": "fog", "kk": "[fɑg]", "senses": [{"pos": "n.", "zh": "（煙）霧", "en": "We had better not move ahead because of the heavy fog.", "zh_tr": "因為這濃霧，我們最好別再往前行。"}]}, {"no": 14, "word": "foggy", "kk": "[ˋfɑgɪ]", "senses": [{"pos": "adj.", "zh": "有霧的", "en": "London is a foggy city.", "zh_tr": "倫敦是個多霧的城市。"}]}, {"no": 15, "word": "forest", "kk": "[ˋfɔrɪst]", "senses": [{"pos": "n.", "zh": "森林", "en": "A forest is home to many animals.", "zh_tr": "森林是很多動物的家。"}]}, {"no": 16, "word": "freezing", "kk": "[ˋfrizɪŋ]", "senses": [{"pos": "adj.", "zh": "極冷的", "en": "It is freezing outside.", "zh_tr": "戶外冷極了。"}]}, {"no": 17, "word": "humid", "kk": "[ˋhjumɪd]", "senses": [{"pos": "adj.", "zh": "潮溼的", "en": "Can you stand the humid weather?", "zh_tr": "你能忍受這潮溼的天氣嗎？"}]}, {"no": 18, "word": "leaf", "kk": "[lif]", "senses": [{"pos": "n.", "zh": "葉子", "en": "When autumn comes, most of the leaves fall down to the ground.", "zh_tr": "當秋天來臨時，樹葉會飄落到地上。"}]}, {"no": 19, "word": "lightning", "kk": "[ˋlaɪtnɪŋ]", "senses": [{"pos": "n.", "zh": "閃電", "en": "After the lightning came the thunder.", "zh_tr": "閃電後接著是雷聲。"}]}, {"no": 20, "word": "natural", "kk": "[ˋnætʃərəl]", "senses": [{"pos": "adj.", "zh": "自然的", "en": "She likes to live in a natural environment.", "zh_tr": "她喜歡住在自然的環境裡。"}]}, {"no": 21, "word": "ocean", "kk": "[ˋoʃən]", "senses": [{"pos": "n.", "zh": "海洋", "en": "People who live in Hualien can approach the Pacific Ocean easily.", "zh_tr": "住在花蓮的人們可以很容易地接近太平洋。"}, {"pos": "n.", "zh": "海", "en": "Some people prefer swimming in the ocean to swimming in a pool.", "zh_tr": "有些人喜歡在海裡游泳勝過游泳池。"}]}, {"no": 22, "word": "plain", "kk": "[plen]", "senses": [{"pos": "n.", "zh": "曠野；平原", "en": "The plain is divided by several branches of that famous river.", "zh_tr": "這平原被那著名河川的幾條支流所切割。"}, {"pos": "adj.", "zh": "樸實的", "en": "She likes to wear plain clothes to work.", "zh_tr": "她喜歡穿樸實的衣服上班。"}, {"pos": "adj.", "zh": "明顯的", "en": "It's very plain to see that he fell in love with her.", "zh_tr": "他和她陷入熱戀是很明顯的事。"}, {"pos": "adv.", "zh": "完全地", "en": "What you did was just plain silly.", "zh_tr": "你所做的事真是愚蠢。"}]}, {"no": 23, "word": "planet", "kk": "[ˋplænɪt]", "senses": [{"pos": "n.", "zh": "行星", "en": "My brother doesn't like to read, except for some articles about planets and moons.", "zh_tr": "我的弟弟不愛讀書，除非是一些關於行星和衛星的文章。"}]}, {"no": 24, "word": "root", "kk": "[rut]", "senses": [{"pos": "n.", "zh": "根", "en": "Some vegetables we eat are the roots of their plants.", "zh_tr": "我們吃的某些蔬菜是植物的根部。"}]}, {"no": 25, "word": "sand", "kk": "[sænd]", "senses": [{"pos": "n.", "zh": "沙", "en": "To build a sand castle on the beach is fun.", "zh_tr": "在沙灘上蓋一座沙堡是件樂事。"}]}, {"no": 26, "word": "scene", "kk": "[sin]", "senses": [{"pos": "n.", "zh": "景色；場景", "en": "It is such a nice scene that you may take a picture here.", "zh_tr": "這風景是如此的美麗，也許你可以在這照張相。"}]}, {"no": 27, "word": "scenery", "kk": "[ˋsinərɪ]", "senses": [{"pos": "n.", "zh": "（自然）風景", "en": "I am fascinated by this seaside scenery.", "zh_tr": "我被這海岸風景深深吸引。"}]}, {"no": 28, "word": "scenic", "kk": "[ˋsinɪk]", "senses": [{"pos": "adj.", "zh": "風景優美的", "en": "The scenic place attracts many visitors.", "zh_tr": "這風景優美的地方吸引很多的旅客。"}]}, {"no": 29, "word": "shore", "kk": "[ʃor]", "senses": [{"pos": "n.", "zh": "濱；岸", "en": "You will walk for a long distance along the shore.", "zh_tr": "沿著岸邊走，你將步行很長一段距離。"}]}, {"no": 30, "word": "shower", "kk": "[ˋʃaʊɚ]", "senses": [{"pos": "n.", "zh": "陣雨；淋浴", "en": "Owing to the shower, I couldn't get to school on time.", "zh_tr": "因為那場陣雨，我沒辦法準時到學校去。"}]}, {"no": 31, "word": "stone", "kk": "[ston]", "senses": [{"pos": "n.", "zh": "石頭", "en": "This wall is made of stones.", "zh_tr": "這是一道石牆。"}]}, {"no": 32, "word": "storm", "kk": "[stɔrm]", "senses": [{"pos": "n.", "zh": "暴風雨", "en": "Many trees were blown down in the storm last night.", "zh_tr": "很多樹在昨晚的暴風雨中被吹倒。"}]}, {"no": 33, "word": "stormy", "kk": "[ˋstɔrmɪ]", "senses": [{"pos": "adj.", "zh": "暴風雨的", "en": "We will never forget that stormy night when all the trees were blown down by the heavy rain and big wind.", "zh_tr": "我們永遠不會忘記那個所有樹木被大雨和狂風所吹倒的暴風夜。"}]}, {"no": 34, "word": "stream", "kk": "[strim]", "senses": [{"pos": "n.", "zh": "小河（溪）", "en": "Kids love to play in this stream.", "zh_tr": "孩子們喜歡在這小溪中玩耍。"}]}, {"no": 35, "word": "temperature", "kk": "[ˋtɛmprətʃɚ]", "senses": [{"pos": "n.", "zh": "氣溫；體溫", "en": "The temperature dropped right after the heavy rain.", "zh_tr": "大雨過後，氣溫驟降。"}]}, {"no": 36, "word": "thunder", "kk": "[ˋθʌndɚ]", "senses": [{"pos": "n.", "zh": "雷", "en": "The sky became dark, and then we heard thunder.", "zh_tr": "天空變黑，接著我們就聽到雷聲。"}]}, {"no": 37, "word": "universe", "kk": "[ˋjunə͵vɝs]", "senses": [{"pos": "n.", "zh": "宇宙", "en": "The universe is so big that its size is not easily calculated.", "zh_tr": "宇宙之大，難以計算。"}]}, {"no": 38, "word": "valley", "kk": "[ˋvælɪ]", "senses": [{"pos": "n.", "zh": "山谷；流域", "en": "The guide suggested that we should camp in this valley.", "zh_tr": "嚮導建議我們應該在這山谷紮營。"}]}, {"no": 39, "word": "village", "kk": "[ˋvɪlɪdʒ]", "senses": [{"pos": "n.", "zh": "村莊；村民", "en": "My sister-in-law comes from a fishing village.", "zh_tr": "我的嫂嫂來自漁村。"}]}, {"no": 40, "word": "waterfall", "kk": "[ˋwɔtɚ͵fɔl]", "senses": [{"pos": "n.", "zh": "瀑布", "en": "Niagara Falls is the most famous waterfall in North America.", "zh_tr": "尼加拉瓜瀑布是北美洲最著名的瀑布。"}]}, {"no": 41, "word": "wood", "kk": "[wʊd]", "senses": [{"pos": "n.", "zh": "木頭", "en": "The cups at that restaurant are made of wood.", "zh_tr": "那家餐廳的杯子是用木頭製成的。"}]}, {"no": 42, "word": "wooden", "kk": "[ˋwʊdn̩]", "senses": [{"pos": "adj.", "zh": "木製的", "en": "I do love this wooden chair.", "zh_tr": "我真的很喜歡這張木製椅。"}]}, {"no": 43, "word": "woods", "kk": "[wʊdz]", "senses": [{"pos": "n.", "zh": "樹林；森林", "en": "The only shortcut to the town is to go through the woods.", "zh_tr": "要到城裡的唯一捷徑就是穿越這座森林。"}]}], "exercises": {"answer_source": "答案已依課本解答頁核對（2026-07-12，解答頁 Unit 23 244~246）", "reading": {"title": "Reading Comprehension", "dialogue": [{"speaker": "", "text": "After working hard for twenty years, Dennis decided to make his dream come true — to spend half a year enjoying nature around the world."}, {"speaker": "", "text": "Once, he camped by a lake in the mountains."}, {"speaker": "", "text": "At night, he enjoyed watching stars in the sky; in the morning, he walked slowly to breathe the fresh air in the countryside."}, {"speaker": "", "text": "Also, he took a seven-day trip to ride a scooter along the coast."}, {"speaker": "", "text": "It is the first time for him to listen to the sound of the sea and to experience the hot weather under the sunshine."}, {"speaker": "", "text": "On the same day, he stood in the heavy rain and then saw a beautiful rainbow above the sea."}, {"speaker": "", "text": "After seeing so many beautiful places, he thought he really made the correct decision."}, {"speaker": "", "text": "Therefore, when he came back from traveling, he kept telling his children and friends, \"Save some money and go on different trips! It is worth doing!\""}], "questions": [{"q": "How did Dennis make his dream come true?", "options": ["To ride a bike.", "To go shopping.", "To breathe the air in the city.", "To experience nature."], "answer": 3}, {"q": "What can you most possibly see if you travel along the coast in the summer?", "options": ["The sea.", "Roses on the rocks.", "A shopping mall.", "A snowman."], "answer": 0}, {"q": "Which of the following is WRONG?", "options": ["This is a story about Dennis.", "Dennis likes to travel.", "Dennis doesn't want his kids to take a trip.", "It seems that Dennis prefers seeing nature to visiting a museum."], "answer": 2}, {"q": "Which way did Dennis NOT use to experience nature?", "options": ["Watching stars in the sky.", "Riding a bike along the coast.", "Enjoying the hot weather under the sunshine.", "Standing in the heavy rain."], "answer": 1}]}, "mc": {"questions": [{"q": "The ________ blew hard during the typhoon.", "options": ["earth", "wind", "snow", "moon"], "answer": 1}, {"q": "Keelung has a ________ climate, so it takes a long time for clothes to dry.", "options": ["warm", "cold", "humid", "dry"], "answer": 2}, {"q": "My brother has a high fever because his body ________ is over thirty-nine degrees.", "options": ["temperature", "climate", "branch", "environment"], "answer": 0}, {"q": "There are a lot of rocks along Taiwan's east ________.", "options": ["coast", "plain", "scene", "forest"], "answer": 0}, {"q": "There is a ________ between the two hills.", "options": ["shore", "valley", "root", "grass"], "answer": 1}, {"q": "It was raining so hard, and there was ________ in the sky.", "options": ["stone", "planet", "waterfall", "lightning"], "answer": 3}, {"q": "We didn't go to school yesterday because of the ________.", "options": ["root", "typhoon", "sand", "current"], "answer": 1}, {"q": "My hair and clothes got ________ in the rain.", "options": ["dry", "wet", "foggy", "freezing"], "answer": 1}, {"q": "We should protect our ________ for the future generations.", "options": ["environment", "area", "branch", "countryside"], "answer": 0}, {"q": "My little sister is very afraid of the sound of ________.", "options": ["fog", "light", "thunder", "nature"], "answer": 2}, {"q": "The heater can keep you ________ in winter.", "options": ["dry", "cool", "warm", "cold"], "answer": 2}, {"q": "I've been under the ________ for the last few days. I have a headache and a sore throat.", "options": ["climate", "weather", "nature", "scene"], "answer": 1}, {"q": "His wife's favorite ________ is the pink rose. He decides to buy some for her on her birthday.", "options": ["stone", "cloud", "tree", "flower"], "answer": 3}, {"q": "Water freezes at zero ________.", "options": ["grades", "scores", "degrees", "scales"], "answer": 2}, {"q": "In autumn, most of the ________ turn orange and red.", "options": ["leaves", "sands", "roots", "rocks"], "answer": 0}, {"q": "The couple are ________ lovers. They like to take a trip to the countryside.", "options": ["climate", "nature", "plain", "ocean"], "answer": 1}, {"q": "The climate of the ________ must be very hot and dry.", "options": ["beach", "dessert", "desert", "waterfall"], "answer": 2}]}}};
+/* ================= state ================= */
+const LSKEY = 'super2500_unit23_v1';
+const ALL = DATA.basic.map(w=>({...w,level:'basic'})).concat(DATA.advanced.map(w=>({...w,level:'advanced'})));
+const byWord = {}; ALL.forEach(w=>byWord[w.word]=w);
+let S = null;
+try{ S = JSON.parse(localStorage.getItem(LSKEY)); }catch(e){}
+if(!S) S = {filter:'basic', cls:{}, plan:null, review:[], session:null};
+function save(){ localStorage.setItem(LSKEY, JSON.stringify(S)); }
+function scopeWords(f){ f = f||S.filter; return ALL.filter(w=> f==='all' || w.level===f); }
+const app = document.getElementById('app');
+
+/* ================= TTS ================= */
+let VOICE = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices().filter(v=>v.lang && v.lang.startsWith('en'));
+  VOICE = vs.find(v=>/Google US English/i.test(v.name))
+       || vs.find(v=>/Microsoft.*(Aria|Jenny|Zira|Guy|Mark).*English/i.test(v.name))
+       || vs.find(v=>v.lang==='en-US') || vs[0] || null;
+}
+pickVoice();
+if(speechSynthesis.onvoiceschanged!==undefined) speechSynthesis.onvoiceschanged = pickVoice;
+function speak(text, rate, cb){
+  speechSynthesis.cancel();
+  if(!VOICE) pickVoice();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; if(VOICE) u.voice=VOICE; u.rate = rate||1;
+  if(cb) u.onend = cb;
+  speechSynthesis.speak(u);
+}
+function speakSeq(items){ // [{t,rate}]
+  speechSynthesis.cancel();
+  let i=0;
+  function next(){
+    if(i>=items.length) return;
+    const it = items[i++];
+    if(!VOICE) pickVoice();
+    const u = new SpeechSynthesisUtterance(it.t);
+    u.lang='en-US'; if(VOICE) u.voice=VOICE; u.rate=it.rate||1;
+    u.onend = ()=>setTimeout(next, 350);
+    speechSynthesis.speak(u);
+  }
+  next();
+}
+function firstEn(w){ return w.senses[0].en.split('=')[0].trim(); }
+
+/* ============ speech recognition ============ */
+const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim(); }
+
+/* ================= helpers ================= */
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function clickableEn(sentence){
+  return esc(sentence).split(/(\s+)/).map(tok=>{
+    if(/^\s+$/.test(tok)||!tok) return tok;
+    const clean = tok.replace(/[^A-Za-z']/g,'');
+    if(!clean) return tok;
+    return '<span class="w" onclick="wordTap(this,\''+clean.replace(/'/g,"\\'")+'\')">'+tok+'</span>';
+  }).join('');
+}
+function wordTap(el, w){
+  speak(w,1);
+  el.classList.add('hl'); setTimeout(()=>el.classList.remove('hl'), 900);
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function zhSummary(w){ return w.senses.map(s=>s.pos+' '+s.zh).join('｜'); }
+const CHEERS = ['太棒了！👏','很好聽喔！✨','發音很讚！🎉','答對了，繼續保持！🌟','進步看得見！💪','漂亮！🥳'];
+const COMFORT = ['沒關係，多聽幾次就會了 🙂','很接近了，再試一次看看','慢慢來，不急 🌱','這個字比較難，多練就熟了'];
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+/* ================= header chips ================= */
+function renderChips(){
+  const defs=[['basic','基礎'],['advanced','進階'],['all','全部']];
+  document.getElementById('chips').innerHTML = defs.map(d=>
+    '<button class="chip'+(S.filter===d[0]?' on':'')+'" onclick="setFilter(\''+d[0]+'\')">'+d[1]+'</button>').join('');
+}
+function setFilter(f){ S.filter=f; save(); renderChips(); home(); }
+
+/* ================= home ================= */
+function home(){
+  speechSynthesis.cancel();
+  const scope = scopeWords();
+  const clsDone = scope.filter(w=>S.cls[w.word]).length;
+  const fam = scope.filter(w=>S.cls[w.word]==='fam').length;
+  const unfam = scope.filter(w=>S.cls[w.word]==='unfam').length;
+  let h = '';
+  if(S.session){
+    h += '<div class="card center"><div style="font-size:1.05rem;font-weight:700">上次練到一半，要接著繼續嗎？</div>'+
+      '<button class="btn big warm" onclick="resumeSession()">▶ 繼續上次練習</button>'+
+      '<button class="btn ghost small" onclick="dropSession()">放棄這次進度</button></div>';
+  }
+  h += '<div class="card"><b>學習進度</b><div class="pbar"><div style="width:'+(scope.length?Math.round(clsDone/scope.length*100):0)+'%"></div></div>'+
+    '<div class="muted">已分類 '+clsDone+' / '+scope.length+' 字'+
+    (clsDone? '（熟悉 '+fam+'・不熟悉 '+unfam+'）':'')+
+    (S.plan? '　·　計畫：共 '+S.plan.days+' 天，目前第 '+S.plan.cur+' 天':'')+
+    (S.review.length? '　·　複習清單 '+S.review.length+' 字':'')+'</div></div>';
+  h += menuItem('1️⃣','步驟1｜分類測驗','看英文單字，分成「熟悉／不熟悉」兩堆','startClassify()');
+  h += menuItem('🗓️','步驟1.5｜分天計畫','決定分幾天學，自動配好每天份量', clsDone? 'planScreen()':null, clsDone? '' :'先完成分類測驗');
+  h += menuItem('📖','今日練習', S.plan? '第 '+S.plan.cur+' 天：認識單字／聽力測驗，發音為選配' : '先建立分天計畫', S.plan? 'dailyStart()':null, S.plan?'':'先建立分天計畫');
+  h += menuItem('🔁','步驟6｜複習', S.review.length? '複習清單有 '+S.review.length+' 個字等著你':'目前沒有要複習的字，讚！', S.review.length? 'reviewStart()':null, S.review.length?'':'');
+  h += menuItem('📚','單字總表','基礎 '+DATA.basic.length+' 字＋進階 '+DATA.advanced.length+' 字全部列出（不受篩選影響），點字展開細節','wordListScreen()');
+  if(DATA.reference) h += menuItem('🔢',DATA.reference.title,DATA.reference.menu_desc||'課本參考表格與用法整理，點英文可聽發音','referenceScreen()');
+  h += menuItem('📝','選配｜會考題型練習','課本 Try It!：'+exSections().map(s=>s[1]+' '+DATA.exercises[s[0]].questions.length+' 題').join('＋'),'exercisesScreen()');
+  h += '<div class="center muted" style="margin-top:18px">🔊 點單字或例句裡的字都能聽發音 · 進度自動儲存</div>';
+  app.innerHTML = h;
+  window.scrollTo(0,0);
+}
+function menuItem(ico,t,d,fn,lock){
+  const dis = !fn;
+  return '<button class="menu-item" '+(dis?'disabled style="opacity:.55"':'onclick="'+fn+'"')+'>'+
+    '<span class="ico">'+ico+'</span><span style="flex:1"><span class="t">'+t+'</span><br><span class="d">'+(dis&&lock?lock:d)+'</span></span><span>›</span></button>';
+}
+
+/* ================= step 1: classify ================= */
+let C = null;
+function startClassify(){
+  const pool = scopeWords().filter(w=>!S.cls[w.word]);
+  if(!pool.length){
+    const redo = scopeWords();
+    C = {pool: shuffle(redo).map(w=>w.word), i:0, redoing:true};
+  }else{
+    C = {pool: shuffle(pool).map(w=>w.word), i:0};
+  }
+  classifyCard(false);
+}
+function classifyCard(revealed, chosen){
+  if(C.i >= C.pool.length){ return classifyDone(); }
+  const w = byWord[C.pool[C.i]];
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="home()">‹ 回首頁</button><span class="pill">'+(C.i+1)+' / '+C.pool.length+'</span></div>';
+  h += '<div class="pbar"><div style="width:'+Math.round(C.i/C.pool.length*100)+'%"></div></div>';
+  h += '<div class="card center">';
+  h += '<div class="muted">這個字你熟嗎？'+(C.redoing?'（重新分類中）':'')+'</div>';
+  h += '<div class="word-big">'+esc(w.word)+' <button class="btn sec small" onclick="speak(\''+w.word.replace(/'/g,"\\'")+'\')">🔊</button></div>';
+  h += '<div class="kk">'+esc(w.kk)+'</div>';
+  if(!revealed){
+    h += '<div style="margin-top:18px" class="grid2">'+
+      '<button class="btn" onclick="clsPick(\'fam\')">😊 熟悉</button>'+
+      '<button class="btn warm" onclick="clsPick(\'unfam\')">🤔 不熟悉</button></div>';
+  }else{
+    h += '<div style="margin-top:12px;text-align:left">';
+    w.senses.forEach(s=>{ h += '<div class="sense"><span class="tag">'+esc(s.pos)+'</span><span class="zh">'+esc(s.zh)+'</span></div>'; });
+    if(w.forms) h += '<div class="center"><span class="tag forms">動詞三態：'+esc(w.forms)+'</span></div>';
+    h += '</div>';
+    h += '<div class="muted" style="margin:8px 0">你剛選了「'+(chosen==='fam'?'熟悉 😊':'不熟悉 🤔')+'」</div>';
+    h += '<button class="btn big" onclick="clsNext()">下一個 ›</button>';
+    if(chosen==='fam') h += '<button class="btn warm-soft small" onclick="clsSwitch()">咦，其實不熟 → 改為不熟悉</button>';
+  }
+  h += '</div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+  if(!revealed) speak(w.word, 1);
+}
+function clsPick(k){
+  S.cls[C.pool[C.i]] = k; save();
+  classifyCard(true, k);
+}
+function clsSwitch(){
+  S.cls[C.pool[C.i]] = 'unfam'; save();
+  classifyCard(true, 'unfam');
+}
+function clsNext(){ C.i++; classifyCard(false); }
+function classifyDone(){
+  const scope = scopeWords();
+  const fam = scope.filter(w=>S.cls[w.word]==='fam').length;
+  const unfam = scope.filter(w=>S.cls[w.word]==='unfam').length;
+  app.innerHTML = '<div class="card center"><div style="font-size:1.3rem;font-weight:800">分類完成！🎉</div>'+
+    '<div style="margin:12px 0">熟悉 <b style="color:var(--main);font-size:1.4rem">'+fam+'</b> 字　·　不熟悉 <b style="color:var(--accent);font-size:1.4rem">'+unfam+'</b> 字</div>'+
+    '<div class="muted">接下來把它們分到幾天裡，每天只練一點點就好。</div>'+
+    '<button class="btn big" onclick="planScreen()">🗓️ 去排分天計畫 ›</button>'+
+    '<button class="btn ghost small" onclick="home()">回首頁</button></div>';
+}
+
+/* ================= step 1.5: plan ================= */
+function planScreen(daysInput){
+  const scope = scopeWords();
+  const fam = scope.filter(w=>S.cls[w.word]==='fam');
+  const unfam = scope.filter(w=>S.cls[w.word]!=='fam'); // 未分類也先當不熟悉
+  const unclassified = scope.filter(w=>!S.cls[w.word]).length;
+  const days = daysInput || (S.plan? S.plan.days : 3);
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="home()">‹ 回首頁</button><span class="pill">步驟 1.5</span></div>';
+  h += '<div class="card"><b>目前狀況</b><div style="margin-top:6px">熟悉 <b style="color:var(--main)">'+fam.length+'</b> 字、不熟悉 <b style="color:var(--accent)">'+(unfam.length-unclassified)+'</b> 字'+
+       (unclassified? '<div class="muted">（還有 '+unclassified+' 字未分類，先幫你算成不熟悉）</div>':'')+'</div></div>';
+  h += '<div class="card center"><b>想分幾天學完？</b><div class="muted">建議 2～7 天，可自由填</div>'+
+    '<div style="margin:12px 0"><input type="number" id="daysIn" min="2" max="14" value="'+days+'"> 天</div>'+
+    '<button class="btn" onclick="planPreview()">產生計畫預覽</button></div>';
+  h += '<div id="planPrev">'+(S.plan? renderPlanPreview(S.plan)+'<div class="center muted">（這是已儲存的計畫，改天數可重算）</div>':'')+'</div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function buildPlan(days){
+  const scope = scopeWords();
+  const unfam = scope.filter(w=>S.cls[w.word]!=='fam').map(w=>w.word);
+  const fam = scope.filter(w=>S.cls[w.word]==='fam').map(w=>w.word);
+  const batches = Array.from({length:days},()=>[]);
+  // 不熟悉字算 2 份、熟悉字算 1 份，平均分擔
+  unfam.forEach((w,i)=>batches[i%days].push(w));
+  const off = unfam.length % days;
+  fam.forEach((w,i)=>batches[(i+off)%days].push(w));
+  return {days, batches, cur:1, done:Array(days).fill(false), filter:S.filter};
+}
+function renderPlanPreview(p){
+  let h = '<div class="card"><b>📋 '+p.days+' 天計畫</b>';
+  p.batches.forEach((b,i)=>{
+    const u = b.filter(w=>S.cls[w]!=='fam'), f = b.filter(w=>S.cls[w]==='fam');
+    h += '<div class="day-row"><span><b>第 '+(i+1)+' 天</b> '+(p.done&&p.done[i]?'✅':'')+
+      '<br><span class="muted" style="font-size:.82rem">'+b.map(w=>S.cls[w]!=='fam'?'<b style="color:var(--accent)">'+esc(w)+'</b>':esc(w)).join('、')+'</span></span>'+
+      '<span class="pill">'+u.length+' 不熟＋'+f.length+' 熟</span></div>';
+  });
+  h += '</div>';
+  return h;
+}
+function planPreview(){
+  let d = parseInt(document.getElementById('daysIn').value)||3;
+  d = Math.max(2, Math.min(14, d));
+  const p = buildPlan(d);
+  document.getElementById('planPrev').innerHTML = renderPlanPreview(p)+
+    '<div class="grid2"><button class="btn big" onclick="planSave('+d+')">✅ 就用這個計畫</button></div>'+
+    '<div class="center muted" style="margin-top:6px">不滿意？改上面的天數再按一次預覽</div>';
+  window._pendingPlan = p;
+}
+function planSave(d){
+  S.plan = window._pendingPlan || buildPlan(d);
+  save();
+  app.innerHTML = '<div class="card center"><div style="font-size:1.25rem;font-weight:800">計畫存好了！🗓️</div>'+
+    '<div class="muted" style="margin:8px 0">每天打開這頁，按「今日練習」就會拿到當天那一批字。</div>'+
+    '<button class="btn big" onclick="dailyStart()">📖 現在就開始第 '+S.plan.cur+' 天 ›</button>'+
+    '<button class="btn ghost small" onclick="home()">今天先到這，回首頁</button></div>';
+}
+
+/* ================= step 2: daily entry ================= */
+function dailyStart(){
+  if(!S.plan) return planScreen();
+  const p = S.plan;
+  if(p.done.every(x=>x)){
+    app.innerHTML = '<div class="card center"><div style="font-size:1.3rem;font-weight:800">整個計畫都完成了！🏆</div>'+
+      '<div class="muted" style="margin:10px 0">可以重新分類挑戰一次，或去複習清單掃尾。</div>'+
+      '<button class="btn big sec" onclick="home()">回首頁</button></div>';
+    return;
+  }
+  const day = p.cur;
+  const batch = p.batches[day-1].filter(w=>byWord[w]);
+  const u = batch.filter(w=>S.cls[w]!=='fam'), f = batch.filter(w=>S.cls[w]==='fam');
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="home()">‹ 回首頁</button><span class="pill">第 '+day+' 天 / 共 '+p.days+' 天</span></div>';
+  h += '<div class="card center"><b>今天要練 '+batch.length+' 個字</b>'+
+    '<div class="muted" style="margin:6px 0">不熟悉 '+u.length+' 字（<b style="color:var(--accent)">'+u.map(esc).join('、')+'</b>）'+(f.length?'<br>熟悉 '+f.length+' 字（'+f.map(esc).join('、')+'）':'')+'</div>'+
+    '<div style="margin-top:10px"><b>想先練哪一堆？</b></div>'+
+    '<div class="grid2" style="margin-top:10px">'+
+    '<button class="btn warm" onclick="beginSession(\'unfamFirst\')">先練不熟悉 💪</button>'+
+    '<button class="btn" onclick="beginSession(\'famFirst\')">先練熟悉 😊</button></div></div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function beginSession(order){
+  const p = S.plan, batch = p.batches[p.cur-1].filter(w=>byWord[w]);
+  const u = batch.filter(w=>S.cls[w]!=='fam'), f = batch.filter(w=>S.cls[w]==='fam');
+  const words = order==='famFirst' ? f.concat(u) : u.concat(f);
+  S.session = {words, idx:0, stage:'hub', isReview:false, day:p.cur, quiz:null, doneParts:{}};
+  save(); sessionHub();
+}
+function resumeSession(){
+  const st = S.session.stage;
+  if(st==='listen') listenCard();
+  else if(st==='speak') speakCard();
+  else if(st==='quiz') quizCard();
+  else sessionHub();
+}
+function dropSession(){ S.session=null; save(); home(); }
+
+/* ============ 今日選單：三種練習自由選 ============ */
+function sessionHub(){
+  const s = S.session;
+  s.stage='hub'; save();
+  const d = s.doneParts || (s.doneParts = {});
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="pauseToHome()">‹ 回首頁</button>'+
+    '<span class="pill">'+(s.isReview? '🔁 複習選單' : '第 '+s.day+' 天｜今日選單')+'</span></div>';
+  h += '<div class="card center"><b>這批共 '+s.words.length+' 個字</b><br>'+
+    '<span class="muted">'+s.words.map(w=>S.cls[w]!=='fam'?'<b style="color:var(--accent)">'+esc(w)+'</b>':esc(w)).join('、')+'</span>'+
+    '<div class="muted" style="margin-top:8px">想先練哪個都可以，各項可重複進入 🙂</div></div>';
+  h += menuItem('🎧','認識單字'+(d.listen?'　✅':''),'聽發音＋詞義例句，一字一卡慢慢看','hubEnter(\'listen\')');
+  h += menuItem('🎤','發音練習（選配）'+(d.speak?'　✅':''),'聽示範、換你說，自我歸類；不想練口說可直接跳過，不影響完成','hubEnter(\'speak\')');
+  h += menuItem('🎯','聽力測驗'+(d.quiz?'　✅':''),'四選一測驗'+(s.isReview?'（答對＋已掌握就從複習清單移除）':'（完成即算完成今天）'),'hubEnter(\'quiz\')');
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function hubEnter(part){
+  const s = S.session; s.idx = 0;
+  if(part==='listen'){ s.stage='listen'; save(); listenCard(); }
+  else if(part==='speak'){ s.stage='speak'; save(); speakIntro(); }
+  else { s.stage='quiz'; s.quiz=null; save(); quizCard(); }
+}
+
+/* ================= step 3: listen round ================= */
+function stageBar(label){
+  const s = S.session;
+  const total = s.words.length;
+  return '<div class="topnav"><button class="btn ghost small" onclick="pauseToHome()">‹ 暫停</button>'+
+    '<span class="pill">'+label+'　'+(s.idx+1)+' / '+total+'</span></div>'+
+    '<div class="pbar"><div style="width:'+Math.round(s.idx/total*100)+'%"></div></div>';
+}
+function pauseToHome(){ save(); home(); }
+function wordDetailHTML(w, withEn){
+  let h = '';
+  w.senses.forEach(s=>{
+    h += '<div class="sense"><span class="tag'+(w.level==='advanced'?' adv':'')+'">'+esc(s.pos)+'</span><span class="zh">'+esc(s.zh)+'</span>';
+    if(withEn){
+      h += '<div class="en">'+clickableEn(s.en)+' <button class="btn sec small" onclick="speak(\''+s.en.replace(/'/g,"\\'")+'\',1)">🔊</button>'+
+           '<button class="btn sec small" onclick="speak(\''+s.en.replace(/'/g,"\\'")+'\',0.62)">🐢</button></div>'+
+           '<div class="tr">'+esc(s.zh_tr)+'</div>';
+    }
+    h += '</div>';
+  });
+  if(w.forms) h += '<div class="center" style="margin:6px 0"><span class="tag forms">動詞三態：'+esc(w.forms)+'</span></div>';
+  (w.phrases||[]).forEach(p=>{
+    h += '<div class="extra ph"><b>片語｜'+esc(p.phrase)+'　'+esc(p.zh)+'</b>'+(p.example? '<span>例：'+clickableEn(p.example)+' <button class="btn sec small" onclick="speak(\''+p.example.replace(/'/g,"\\'")+'\',1)">🔊</button></span>':'')+'</div>';
+  });
+  (w.derived||[]).forEach(d=>{
+    h += '<div class="extra dv"><b>延伸字｜'+esc(d.word)+' '+esc(d.pos)+' '+esc(d.zh)+' <button class="btn sec small" onclick="speak(\''+d.word.replace(/'/g,"\\'")+'\',1)">🔊</button></b>'+(d.example? '<span>例：'+clickableEn(d.example)+' <button class="btn sec small" onclick="speak(\''+d.example.replace(/'/g,"\\'")+'\',1)">🔊</button></span>':'')+'</div>';
+  });
+  (w.notes||[]).forEach(n=>{ h += '<div class="extra nt"><b>用法辨析</b>'+esc(n)+'</div>'; });
+  return h;
+}
+function listenCard(){
+  const s = S.session;
+  if(s.idx >= s.words.length){ s.idx=0; (s.doneParts=s.doneParts||{}).listen=true; save(); return sessionHub(); }
+  const w = byWord[s.words[s.idx]];
+  let h = stageBar('🎧 認識單字');
+  h += '<div class="card">';
+  h += '<div class="word-big">'+esc(w.word)+'</div><div class="kk">'+esc(w.kk)+'</div>';
+  h += '<div class="center" style="margin:8px 0">'+
+    '<button class="btn sec" onclick="speak(\''+w.word.replace(/'/g,"\\'")+'\',1)">🔊 單字</button>'+
+    '<button class="btn sec" onclick="speak(\''+w.word.replace(/'/g,"\\'")+'\',0.62)">🐢 慢速</button>'+
+    '<button class="btn sec" onclick="playWordAndSentence()">▶ 重播 字＋例句</button></div>';
+  h += wordDetailHTML(w, true);
+  h += '</div>';
+  h += '<div class="grid2">'+
+    '<button class="btn ghost" onclick="listenNav(-1)" '+(s.idx===0?'disabled':'')+'>‹ 上一個</button>'+
+    '<button class="btn" onclick="listenNav(1)">'+(s.idx===s.words.length-1?'完成，回今日選單 ›':'下一個 ›')+'</button></div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+  playWordAndSentence();
+}
+function playWordAndSentence(){
+  const w = byWord[S.session.words[S.session.idx]];
+  speakSeq([{t:w.word,rate:1},{t:firstEn(w),rate:1}]);
+}
+function listenNav(d){
+  S.session.idx += d; save();
+  listenCard();
+}
+
+/* ================= step 4: speaking ================= */
+let rec=null, recTarget=null;
+function speakIntro(){
+  let h = '<div class="card center"><div style="font-size:1.25rem;font-weight:800">🎤 步驟4｜口說練習</div>';
+  if(SRClass){
+    h += '<div class="muted" style="margin:10px 0;text-align:left">先聽示範，再按「換我說」對著手機或電腦說出來，我會即時比對。<br><br>💡 第一次會跳出「允許使用麥克風」——同意之後才聽得到你的聲音，只在練習時用，不會錄存。</div>';
+  }else{
+    h += '<div class="banner" style="text-align:left">你的瀏覽器不支援語音辨識（Safari／Firefox 常見），已自動切換成「自我評估模式」：一樣聽示範、自己跟著唸，唸完自己歸類就好。想要自動比對，建議改用 <b>Chrome</b> 開這個網頁。</div>';
+  }
+  h += '<button class="btn big" onclick="speakCard()">開始 ›</button></div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function speakCard(msg){
+  const s = S.session;
+  if(s.idx >= s.words.length){ s.idx=0; (s.doneParts=s.doneParts||{}).speak=true; save(); return sessionHub(); }
+  const w = byWord[s.words[s.idx]];
+  const sen = firstEn(w);
+  let h = stageBar('🎤 發音練習');
+  h += '<div class="card center">';
+  h += '<div class="word-big">'+esc(w.word)+'</div><div class="kk">'+esc(w.kk)+'</div>';
+  h += '<div class="muted">'+esc(zhSummary(w))+'</div>';
+  h += '<div style="margin:10px 0"><span class="muted">示範：</span>'+
+    '<button class="btn sec small" onclick="speak(\''+w.word.replace(/'/g,"\\'")+'\',1)">🔊 單字</button>'+
+    '<button class="btn sec small" onclick="speak(\''+sen.replace(/'/g,"\\'")+'\',1)">🔊 例句</button>'+
+    '<button class="btn sec small" onclick="speak(\''+sen.replace(/'/g,"\\'")+'\',0.62)">🐢 例句慢速</button></div>';
+  h += '<div class="sense" style="text-align:left"><div class="en">'+clickableEn(sen)+'</div><div class="tr">'+esc(w.senses[0].zh_tr)+'</div></div>';
+  if(SRClass){
+    h += '<div style="margin:6px 0"><button class="btn warm" onclick="startRec(\'word\')">🎙️ 換我說：單字</button>'+
+         '<button class="btn warm" onclick="startRec(\'sentence\')">🎙️ 換我說：例句</button></div>';
+    h += '<div class="speech-box" id="srBox">'+(msg||'按上面的「換我說」開始 🎤')+'</div>';
+    h += '<div><button class="btn ghost small" onclick="speakCard()">🔁 再說一次（清空）</button></div>';
+  }else{
+    h += '<div class="banner">自我評估模式：聽完示範自己唸一次，覺得如何自己選 👇</div>';
+  }
+  h += '<div class="muted" style="margin-top:10px">唸完之後，自己歸類：</div>';
+  h += '<div class="grid2" style="margin-top:8px">'+
+    '<button class="btn" onclick="speakSelf(\'ok\')">😄 發音沒問題</button>'+
+    '<button class="btn warm" onclick="speakSelf(\'more\')">📌 還要練（入複習）</button></div>';
+  h += '<button class="btn ghost small" style="margin-top:8px" onclick="speakSelf(null)">略過這個字 ›</button>';
+  h += '</div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function startRec(target){
+  if(!SRClass) return;
+  recTarget = target;
+  const box = document.getElementById('srBox');
+  speechSynthesis.cancel(); // 停掉還在播的示範音，避免搶麥克風
+  try{ if(rec) rec.abort(); }catch(e){}
+  rec = new SRClass();
+  rec.lang='en-US'; rec.interimResults=true; rec.maxAlternatives=3;
+  const w = byWord[S.session.words[S.session.idx]];
+  const answer = target==='word'? w.word : firstEn(w);
+  box.innerHTML = '⏳ 正在開啟麥克風…（第一次會請你按「允許」）';
+  let gotFinal = false;
+  const retryBtn = '<button class="btn warm-soft small" onclick="startRec(\''+target+'\')">🎙️ 再說一次</button>';
+  const wd = setTimeout(()=>{ // 看門狗：太久沒結果就中止，不讓畫面卡死
+    if(gotFinal) return;
+    gotFinal = true;
+    try{ rec.abort(); }catch(e){}
+    box.innerHTML = '<span class="bad">等不到辨識結果</span>——可能是麥克風權限還沒按「允許」，或語音服務沒回應。'+
+      '<br>可以再試，或直接自己唸一次、用下面按鈕歸類。 '+retryBtn;
+  }, 12000);
+  rec.onstart = ()=>{ if(!gotFinal) box.innerHTML = '🎙️ <span class="good">麥克風開了，說吧！</span>（請說：<i>'+esc(answer)+'</i>）'; };
+  rec.onresult = (ev)=>{
+    let txt=''; let final=false; let last=null;
+    for(let i=0;i<ev.results.length;i++){ const r=ev.results[i]; last=r; txt=r[0].transcript; if(r.isFinal) final=true; }
+    if(!final){ box.innerHTML = '🎙️ '+esc(txt)+' …'; return; }
+    gotFinal = true; clearTimeout(wd);
+    const hits = [];
+    for(let i=0;i<last.length;i++){ if(last[i] && last[i].transcript) hits.push(last[i].transcript); }
+    const ok = hits.some(t=>norm(t)===norm(answer)) || (target==='word' && hits.some(t=>norm(t).split(' ').includes(norm(answer))));
+    if(ok){
+      box.innerHTML = '<span class="good">'+pick(CHEERS)+'</span><br>你說的：「'+esc(txt)+'」　✔ 正確！';
+    }else{
+      box.innerHTML = '<span class="bad">'+pick(COMFORT)+'</span><br>你說的：「<span class="bad">'+esc(txt)+'</span>」<br>正解是：「<span class="good">'+esc(answer)+'</span>」<br>'+
+        '<button class="btn sec small" onclick="speak(\''+answer.replace(/'/g,"\\'")+'\',0.62)">🐢 再聽一次示範</button>'+retryBtn;
+    }
+  };
+  rec.onerror = (e)=>{
+    if(gotFinal) return;
+    gotFinal = true; clearTimeout(wd); // 避免 onend/看門狗再覆蓋訊息
+    if(e.error==='not-allowed' || e.error==='service-not-allowed'){
+      box.innerHTML = '<span class="bad">麥克風沒有開啟權限</span>：請點網址列的 🎤 或 🔒 圖示允許使用麥克風。'+
+        (location.protocol==='file:'? '<br>💡 從電腦直接雙擊開啟（file://）時，Chrome 常不給麥克風權限——請改開線上版網址，口說辨識就會正常。':'')+
+        '<br>也可以直接自我評估：自己唸一次，用下面按鈕歸類即可。';
+    }else if(e.error==='no-speech'){
+      box.innerHTML = '<span class="bad">沒有聽到聲音</span>，再靠近麥克風一點試試？ '+retryBtn;
+    }else if(e.error==='network'){
+      box.innerHTML = '<span class="bad">語音服務連不上（需要網路）</span>，等網路穩定再試。 '+retryBtn;
+    }else{
+      box.innerHTML = '<span class="bad">沒聽清楚，再試一次？</span> '+retryBtn;
+    }
+  };
+  rec.onend = ()=>{
+    if(!gotFinal){ gotFinal=true; clearTimeout(wd); box.innerHTML = '<span class="bad">沒有收到辨識結果</span>，再試一次？ '+retryBtn; }
+  };
+  try{ rec.start(); }catch(e){ gotFinal=true; clearTimeout(wd); box.innerHTML = '<span class="bad">啟動失敗</span>，再按一次試試。 '+retryBtn; }
+}
+function speakSelf(k){
+  try{ if(rec) rec.abort(); }catch(e){}
+  const s = S.session, w = s.words[s.idx];
+  if(k==='more' && !S.review.includes(w)) S.review.push(w);
+  s.idx++; save();
+  speakCard();
+}
+
+/* ================= step 5: listening quiz ================= */
+function makeQuiz(words){
+  const scope = scopeWords(S.plan? S.plan.filter : S.filter);
+  const poolWords = (scope.length>=4? scope: ALL).map(w=>w.word);
+  return shuffle(words).map(word=>{
+    const mode = Math.random()<0.5? 'w':'s';
+    const others = shuffle(poolWords.filter(x=>x!==word)).slice(0,3);
+    const opts = shuffle([word].concat(others));
+    return {word, mode, opts, answered:false, correct:null};
+  });
+}
+function quizCard(){
+  const s = S.session;
+  if(!s.quiz){ s.quiz = {items: makeQuiz(s.words), i:0, score:0}; save(); }
+  const q = s.quiz;
+  if(q.i >= q.items.length) return quizDone();
+  const it = q.items[q.i];
+  const w = byWord[it.word];
+  const playText = it.mode==='w'? w.word : firstEn(w);
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="pauseToHome()">‹ 暫停</button><span class="pill">步驟5｜聽力測驗　'+(q.i+1)+' / '+q.items.length+'</span></div>';
+  h += '<div class="pbar"><div style="width:'+Math.round(q.i/q.items.length*100)+'%"></div></div>';
+  h += '<div class="card center"><div class="muted">仔細聽，他唸的是哪一個？</div>'+
+    '<div style="margin:12px 0"><button class="btn" onclick="speak(\''+playText.replace(/'/g,"\\'")+'\',1)">🔊 再播一次</button>'+
+    '<button class="btn sec" onclick="speak(\''+playText.replace(/'/g,"\\'")+'\',0.62)">🐢 慢速</button></div>';
+  h += '<div id="opts" style="text-align:left">';
+  it.opts.forEach((o,idx)=>{
+    const label = it.mode==='w'? o : firstEn(byWord[o]);
+    h += '<button class="opt" id="opt'+idx+'" onclick="quizPick('+idx+')">'+String.fromCharCode(65+idx)+'. '+esc(label)+'</button>';
+  });
+  h += '</div><div id="quizFb"></div></div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+  speak(playText, 1);
+}
+function quizPick(idx){
+  const s = S.session, q = s.quiz, it = q.items[q.i];
+  if(it.answered) return;
+  it.answered = true;
+  const w = byWord[it.word];
+  const correctIdx = it.opts.indexOf(it.word);
+  for(let k=0;k<4;k++){ const b=document.getElementById('opt'+k); b.disabled=true; }
+  document.getElementById('opt'+correctIdx).classList.add('right');
+  const fb = document.getElementById('quizFb');
+  if(idx===correctIdx){
+    q.score++; it.correct=true;
+    fb.innerHTML = '<div class="good" style="margin:8px 0">'+pick(CHEERS)+'　'+esc(it.word)+'｜'+esc(zhSummary(w))+'</div>'+
+      '<div class="grid2"><button class="btn" onclick="quizNext(false)">😄 已掌握，下一題 ›</button>'+
+      '<button class="btn warm" onclick="quizNext(true)">📌 還要複習</button></div>';
+  }else{
+    it.correct=false;
+    document.getElementById('opt'+idx).classList.add('wrong');
+    fb.innerHTML = '<div class="bad" style="margin:8px 0">'+pick(COMFORT)+'　正解：<b>'+esc(it.word)+'</b>｜'+esc(zhSummary(w))+'（已加入複習）</div>'+
+      '<button class="btn big" onclick="quizNext(true)">下一題 ›</button>';
+  }
+  save();
+}
+function quizNext(toReview){
+  const s = S.session, q = s.quiz, it = q.items[q.i];
+  if(toReview && !S.review.includes(it.word)) S.review.push(it.word);
+  if(!toReview && s.isReview){
+    // 複習模式：答對且已掌握 → 從複習清單移除
+    S.review = S.review.filter(x=>x!==it.word);
+  }
+  q.i++; save();
+  quizCard();
+}
+function quizDone(){
+  const s = S.session, q = s.quiz;
+  const pct = Math.round(q.score/q.items.length*100);
+  let h = '<div class="card center"><div style="font-size:1.3rem;font-weight:800">測驗結束 🎯</div>'+
+    '<div class="score-big">'+q.score+' / '+q.items.length+'</div>'+
+    '<div class="muted">'+(pct===100?'全對！超強！🏆':pct>=70?'表現很棒，剩下的交給複習！👏':'沒關係，複習幾輪就會了 🌱')+'</div>';
+  if(s.isReview){
+    S.session=null; save();
+    if(S.review.length){
+      h += '<div style="margin:10px 0">複習清單還剩 <b style="color:var(--accent)">'+S.review.length+'</b> 字</div>'+
+        '<button class="btn big warm" onclick="reviewStart()">🔁 再跑一輪複習</button>';
+    }else{
+      h += '<div style="margin:10px 0" class="good">複習清單清空了！太厲害了 🎉</div>';
+    }
+    h += '<button class="btn ghost" onclick="home()">回首頁</button></div>';
+  }else{
+    if(S.plan){ S.plan.done[s.day-1]=true;
+      const next = S.plan.done.findIndex(x=>!x);
+      if(next>=0) S.plan.cur = next+1;
+    }
+    (s.doneParts=s.doneParts||{}).quiz=true; s.stage='hub'; save();
+    h += '<div style="margin:10px 0">今天這批完成了！✅</div>';
+    if(S.review.length) h += '<button class="btn big warm" onclick="reviewStart()">🔁 順手複習（'+S.review.length+' 字）</button>';
+    h += '<button class="btn big sec" onclick="sessionHub()">回今日選單，再練其他項目 ›</button>';
+    h += '<button class="btn ghost" onclick="dropSession()">今天到這裡，回首頁 🎈</button></div>';
+  }
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+/* ================= step 6: review ================= */
+function reviewStart(){
+  if(!S.review.length) return home();
+  const words = S.review.filter(w=>byWord[w]);
+  S.session = {words, idx:0, stage:'hub', isReview:true, quiz:null, doneParts:{}};
+  save();
+  let h = '<div class="card center"><div style="font-size:1.2rem;font-weight:800">🔁 複習時間</div>'+
+    '<div class="muted" style="margin:8px 0">這輪要複習 '+words.length+' 個字：<br><b style="color:var(--accent)">'+words.map(esc).join('、')+'</b><br>認識單字／聽力測驗自由選（發音為選配）；測驗答對並選「已掌握」就會從清單移除。</div>'+
+    '<button class="btn big" onclick="sessionHub()">開始 ›</button>'+
+    '<button class="btn ghost small" onclick="dropSession()">先不要，回首頁</button></div>';
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+/* ================= word list (全字一覽) ================= */
+function wordListScreen(){
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="home()">‹ 回首頁</button><span class="pill">📚 單字總表</span></div>';
+  h += '<div class="banner">兩篇全部列出，不受頁首篩選影響。點單字列展開課本細節，🔊 聽發音。</div>';
+  [['basic','基礎學習篇（會考必備單字）'],['advanced','進階學習篇（英檢必備單字）']].forEach(sec=>{
+    const list = DATA[sec[0]];
+    h += '<div class="card"><b>'+sec[1]+'｜共 '+list.length+' 字</b>';
+    list.forEach(w=>{
+      const id = 'wl_'+sec[0]+'_'+w.no;
+      const cls = S.cls[w.word];
+      h += '<div class="day-row" style="cursor:pointer" onclick="toggleWL(\''+id+'\')">'+
+        '<span><b>'+w.no+'. '+esc(w.word)+'</b> <span class="muted">'+esc(w.kk)+'</span> '+
+        '<button class="btn sec small" onclick="event.stopPropagation();speak(\''+w.word.replace(/'/g,"\\'")+'\',1)">🔊</button>'+
+        '<br><span class="muted" style="font-size:.85rem">'+esc(zhSummary(w))+'</span></span>'+
+        '<span class="pill">'+(cls==='fam'?'😊 熟':cls==='unfam'?'🤔 不熟':'未分類')+'</span></div>';
+      h += '<div id="'+id+'" style="display:none;padding:4px 0 10px">'+wordDetailHTML(byWord[w.word], true)+'</div>';
+    });
+    h += '</div>';
+  });
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function toggleWL(id){
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display==='none')? 'block':'none';
+}
+
+/* ================= exercises (Try It!) ================= */
+function exSections(){
+  const EX = DATA.exercises, secs = [['reading','閱讀測驗']];
+  if(EX.mc && EX.mc.questions && EX.mc.questions.length) secs.push(['mc','單字選擇']);
+  if(EX.cloze && EX.cloze.questions && EX.cloze.questions.length) secs.push(['cloze','克漏字']);
+  return secs;
+}
+function exercisesScreen(tab){
+  tab = tab||'reading';
+  const EX = DATA.exercises;
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="home()">‹ 回首頁</button><span class="pill">會考題型練習</span></div>';
+  h += '<div class="banner">📌 '+esc(EX.answer_source)+'</div>';
+  h += '<div class="center" style="margin-bottom:10px">'+exSections().map((s,i)=>
+    '<button class="btn '+(tab===s[0]?'':'sec')+'" onclick="exercisesScreen(\''+s[0]+'\')">'+String.fromCharCode(65+i)+' '+s[1]+'</button>').join('')+'</div>';
+  if(tab==='reading'){
+    h += '<div class="card"><b>📖 '+(EX.reading.dialogue.some(d=>d.speaker)?'對話短文':'閱讀短文')+'</b> <button class="btn sec small" onclick="playDialogue()">🔊 整段朗讀</button><div style="margin-top:8px">';
+    EX.reading.dialogue.forEach(d=>{ h += '<div class="dlg-line">'+(d.speaker?'<span class="sp">'+esc(d.speaker)+':</span> ':'')+clickableEn(d.text)+'</div>'; });
+    h += '<div class="muted" style="margin-top:6px">💡 '+esc(EX.reading.note)+'</div></div></div>';
+    h += quizBlock(EX.reading.questions, 'rc');
+  }else if(tab==='cloze'){
+    h += '<div class="card"><b>📖 克漏字短文</b> <button class="btn sec small" onclick="playCloze()">🔊 整段朗讀</button><div style="margin-top:8px">';
+    EX.cloze.passage.forEach(t=>{ h += '<div class="dlg-line">'+clickableEn(t)+'</div>'; });
+    if(EX.cloze.note) h += '<div class="muted" style="margin-top:6px">💡 '+esc(EX.cloze.note)+'</div>';
+    h += '</div></div>';
+    h += quizBlock(EX.cloze.questions, 'cz');
+  }else{
+    h += quizBlock(EX.mc.questions, 'mc');
+  }
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function playCloze(){
+  speakSeq(DATA.exercises.cloze.passage.map(t=>({t:t.replace(/__\d+__/g,'blank'), rate:1})));
+}
+let EXA = {};
+function quizBlock(qs, prefix){
+  let h = '';
+  qs.forEach((q,qi)=>{
+    const key = prefix+qi;
+    h += '<div class="card"><b>'+(qi+1)+'. '+esc(q.q)+'</b>';
+    q.options.forEach((o,oi)=>{
+      let cls='opt', dis='';
+      if(EXA[key]!==undefined){
+        dis='disabled';
+        if(oi===q.answer) cls+=' right';
+        else if(oi===EXA[key]) cls+=' wrong';
+      }
+      h += '<button class="'+cls+'" '+dis+' onclick="exAnswer(\''+prefix+'\','+qi+','+oi+')">('+String.fromCharCode(65+oi)+') '+esc(o)+'</button>';
+    });
+    if(EXA[key]!==undefined){
+      h += EXA[key]===q.answer? '<div class="good">✔ 答對了！</div>' : '<div class="bad">✘ 正解是 ('+String.fromCharCode(65+q.answer)+')</div>';
+    }
+    h += '</div>';
+  });
+  const answered = qs.filter((q,qi)=>EXA[prefix+qi]!==undefined).length;
+  const right = qs.filter((q,qi)=>EXA[prefix+qi]===q.answer).length;
+  h += '<div class="card center"><b>已作答 '+answered+' / '+qs.length+'　答對 '+right+'</b><br><button class="btn warm-soft small" onclick="exReset(\''+prefix+'\','+qs.length+')">♻️ 重做這一區</button></div>';
+  return h;
+}
+function exTabOf(prefix){ return prefix==='rc'?'reading':prefix==='cz'?'cloze':'mc'; }
+function exAnswer(prefix, qi, oi){
+  EXA[prefix+qi]=oi;
+  exercisesScreen(exTabOf(prefix));
+}
+function exReset(prefix, n){
+  for(let i=0;i<n;i++) delete EXA[prefix+i];
+  exercisesScreen(exTabOf(prefix));
+}
+function playDialogue(){
+  speakSeq(DATA.exercises.reading.dialogue.map(d=>({t:d.text, rate:1})));
+}
+
+/* ================= reference（課本參考表，選配） ================= */
+function referenceScreen(){
+  const R = DATA.reference;
+  let h = '<div class="topnav"><button class="btn ghost small" onclick="home()">‹ 回首頁</button><span class="pill">🔢 '+esc(R.title)+'</span></div>';
+  h += '<div class="banner">點表格裡的英文字或例句中的字，都可以聽發音 🔊</div>';
+  (R.sections||[]).forEach(sec=>{
+    h += '<div class="card"><b>'+esc(sec.title)+'</b>';
+    if(sec.type==='table'){
+      h += '<div style="overflow-x:auto;margin-top:8px"><table class="ref-tb"><tr>'+sec.head.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>';
+      sec.rows.forEach(r=>{ h += '<tr>'+r.map(c=>'<td>'+(/^[A-Za-z][A-Za-z' -]*$/.test(c)? clickableEn(c):esc(c))+'</td>').join('')+'</tr>'; });
+      h += '</table></div>';
+    }else{
+      h += '<div style="margin-top:8px">';
+      (sec.items||[]).forEach((it,i)=>{ h += '<div class="sense"><span class="tag">'+(i+1)+'</span> <span style="font-size:.98rem">'+clickableEn(it)+'</span></div>'; });
+      h += '</div>';
+    }
+    if(sec.note) h += '<div class="muted" style="margin-top:6px">💡 '+clickableEn(sec.note)+'</div>';
+    h += '</div>';
+  });
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+/* ================= boot ================= */
+renderChips();
+home();
+</script>
+</body>
+</html>
